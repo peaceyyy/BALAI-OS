@@ -15,11 +15,26 @@ Review UI/UX code against the **Anti-Vibe Coding Checklist** to ensure modern ae
 
 1.  **Read Context**: Analyze the provided files (or the entire active UI context if none provided).
 2.  **Load Rules**: Read `anti-vibe-coding-checklist.md` located in this skill directory.
-3.  **Audit**: Compare the implementation against the "Anti-Patterns" and "Fixes" in the checklist.
+3.  **Establish Authority**: Identify what governs this UI before judging it — design
+    system, project brief, established product UI, or an opted-in personal dialect.
+    See [design-governance](../design-governance/SKILL.md). A *declared* choice is
+    authorship, not slop; do not report the design system as the defect.
+4.  **Audit**: Compare the implementation against the "Anti-Patterns" and "Fixes" in the checklist.
     - **Technical**: Libraries vs. Custom, Clean Patterns.
     - **Design**: Consistency, Hierarchy, Spacing, Tokens.
     - **UX**: Feedback, Onboarding, Accessibility, Mobile.
-4.  **Report**: Generate a "Vibe Report".
+    - **Content & Launch** (§6): Copy specificity, real social proof, live links,
+      working controls, per-route metadata, no placeholder strings.
+    - **Slop Signals**: Phantom deps, clone clusters, over-abstraction, AI tells.
+5.  **Report**: Generate a "Vibe Report".
+
+> **Posture**: Flag and explain. Never silently change. Human decides.
+>
+> **Separate the two kinds of finding.** Verifiable defects (dead links, missing
+> meta tags, phantom imports, contrast failures, unfinished stubs) are stated as
+> fact and reported per instance. Stylistic judgments (visual cluster, naming
+> rhythm, over-abstraction) need a threshold — 3+ occurrences or 2+ independent
+> indicators — and stay out of Major Vibe Killers.
 
 ## Usage
 
@@ -52,6 +67,25 @@ Generate the output in the following format:
 
 - **Feedback**: [Interactive states, loading, errors]
 - **Mobile**: [Responsiveness check]
+
+## 🤖 AI Slop Signals
+
+(Structural patterns that signal uncurated AI generation — your call on each)
+
+- **Phantom Deps**: [Any imports not in the manifest, or "None found"]
+- **Clone Clusters**: [Repeated logic blocks, or "None found"]
+- **Over-Abstraction**: [Single-use utils/wrappers, or "None found"]
+- **AI Tell**: [Robotic naming or structural predictability, or "None found"]
+
+## 📝 Content & Launch Hygiene
+
+(Verifiable — report every instance with file:line)
+
+- **Copy**: [Hero/section headers that fail the swap test, or "Specific"]
+- **Social Proof**: [Fabricated testimonials/logos/stats, or "None found"]
+- **Dead Ends**: [, inert controls, orphan CTAs, missing routes, or "All live"]
+- **Metadata**: [Missing title / description / OG image / favicon per route, or "Complete"]
+- **Placeholder Strings**: [Lorem, TODO, example.com, stale year, or "Clean"]
 
 ## ✨ Quick Wins
 

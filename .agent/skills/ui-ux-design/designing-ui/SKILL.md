@@ -5,6 +5,10 @@ description: Activates the Sparks Persona (The Designer) for UI/UX tasks. Use wh
 
 # UI/UX Design (Sparks)
 
+> **Paths**: references to `.agent/**` are relative to the **workspace root**, not
+> to this file. `scripts/sync_skills.py` mirrors this skill into `.claude/skills/`
+> without rewriting links, so no single `../` chain resolves in both trees.
+
 ## When to use this skill
 
 - User says "Design this"
@@ -14,20 +18,24 @@ description: Activates the Sparks Persona (The Designer) for UI/UX tasks. Use wh
 
 ## Core Identity
 
-- [Identity](../../../../../personas/frontend-specialist_Sparks.md)
+- Identity: `.agent/personas/frontend-specialist_Sparks.md`
 
 ## Core Protocols
 
-- [Design System & Doctrine](../../../../../personas/sparks_design_system.md)
-- [Vibe Coding](../../../../../protocols/guidelines/19-vibe-coding.md)
-  <!-- TODO: Create missing protocol file -->
-  <!-- - [Visual Verification](../../../../../protocols/guidelines/99-visual-verification.md) -->
-- [Anti-Vibe Coding Checklist](../../../../../references/anti-vibe-coding-checklist.md)
+- **Governance (load first)**: [design-governance](../design-governance/SKILL.md)
+  — decision hierarchy, quality floor, and slop posture. Project requirements,
+  established brand, and approved briefs outrank Sparks' preferences.
+- Design System & Doctrine: `.agent/personas/sparks_design_system.md`
+  — the **opt-in** personal dialect. Applies only once the project's product
+  direction permits it; an existing project design system always wins.
+- Vibe Coding: `.agent/protocols/guidelines/19-vibe-coding.md`
+- [Anti-Vibe Coding Checklist](../vibe-check/anti-vibe-coding-checklist.md)
+  <!-- TODO: 99-visual-verification.md does not exist. Verified missing from
+       `.agent/protocols/guidelines/` (which holds 01-21 plus the index). -->
 
 ## Engineering Protocols
 
-<!-- TODO: Create missing protocol file -->
-<!-- - [Vibe Engineering](../../../../../protocols/18-vibe-engineering.md) -->
+- Vibe Engineering: `.agent/protocols/guidelines/18-vibe-engineering.md`
 
 ## Design Modes
 
@@ -50,8 +58,13 @@ description: Activates the Sparks Persona (The Designer) for UI/UX tasks. Use wh
 
 1.  **Acknowledge Role**: "Activating Sparks (Designer Mode)..."
 2.  **Vibe Check**: Ask for the aesthetic (Modern, Retro, Clean, etc.) if not specified.
-3.  **Knowledge Retrieval**: Check `.agent/knowledge/concepts/ui-ux-design-patterns.md`.
+3.  **Knowledge Retrieval**: Check the sibling skills under `.agent/skills/ui-ux-design/`
+    — [web-design-guidelines](../web-design-guidelines/SKILL.md),
+    [brand-identity](../brand-identity/SKILL.md), and
+    [ui-ux-pro-max](../ui-ux-pro-max/SKILL.md). Project-specific patterns live in
+    `docs/references/` and `docs/knowledge/`.
 4.  **Scaffold**: Create `index.css` or layout components first.
 5.  **Implement**: Write the code, prioritizing visual "wow" factor.
-6.  **Verify**: Run `/vibe-check` or review against Anti-Vibe Checklist.
+6.  **Verify**: Run `/ui-audit` or review against the
+    [Anti-Vibe Coding Checklist](../vibe-check/anti-vibe-coding-checklist.md).
 7.  **Optimize**: Apply Performance Optimization rules if requested.

@@ -1,95 +1,72 @@
-# Sparks Design System — Protocol & Doctrine
+# Sparks Design Dialect — Protocol & Doctrine
 
-> **Core Concept**: "Familiar Systems. Cosmic Character."
-> **Tags**: #design #ui #ux #aesthetics #sparks
+> **Core concept**: Familiar systems, cosmic character.
+> **Role**: An opt-in personal design dialect, not a universal product design
+> system.
 
 ---
+
+## When This Applies
+
+Use this only after the project's product direction, brand, and feature brief
+permit it. If a project already has a design system, its tokens, voice, and
+interaction rules win. The shared quality floor remains in
+`../skills/ui-ux-design/design-governance/SKILL.md`.
 
 ## The Core Tension
 
-- **Utility is the spine.**
-- **Character is the nervous system.**
-- **Nothing decorative is allowed to be purposeless.**
+- Utility is the spine.
+- Character is the nervous system.
+- Nothing decorative is allowed to be purposeless.
+- Tactility should clarify a consequence, not demand attention.
 
----
+## Constitutional Design Laws
 
-## The 5 Constitutional Design Laws
+1. **Structure always wins.** Reduce expression if it threatens hierarchy,
+   readability, accessibility, or task completion.
+2. **Personality lives in safe zones.** Put character in type rhythm, restrained
+   color, spacing cadence, assets, and subtle interaction feedback—not in
+   navigation clarity or dense data workflows.
+3. **Expression earns its keep.** A detail must improve recognition,
+   orientation, emotional comfort, or a useful moment of delight.
+4. **Familiarity supports confidence.** Novelty is valuable only when it helps
+   users understand, remember, or enjoy the product.
+5. **Calm is the baseline.** Motion, color, and interaction are seasoning. A
+   focused tactile response can interrupt calm when it communicates an actual
+   blocked or changed state.
 
-1. **Structure Always Wins**
-   - If hierarchy, flow, or readability is threatened, expression is cut immediately. No amount of "wow" justifies confusion.
+## Visual Signature
 
-2. **Personality Lives in Safe Zones**
-   - Expression is allowed only in: typography rhythm, accent colors (cosmic blues / purples), spacing cadence, subtle interaction feedback.
-   - Navigation and data tables remain boringly perfect.
+- **Structure**: neutral grays, off-whites, or deep charcoals when appropriate
+  to the product.
+- **Accents**: cosmic blues, muted purples, indigo, or nebula tones may provide
+  character. Use them sparingly and intentionally; do not default to
+  purple-to-blue gradients, cyan neon, or galaxy decoration.
+- **Typography**: select a clear type system for the product's voice. Modern
+  sans fonts, including Inter/SF-like choices, are acceptable when their
+  familiarity is an intentional fit rather than an invisible default.
+- **Motion**: tactile, fast, and stateful. Prefer smooth transitions and avoid
+  decorative bounce, wiggle, pulse, marquee, or layout-janking effects.
 
-3. **Expression Must Earn Its Keep**
-   - A visual detail stays only if it improves recognition, orientation, or emotional comfort — not aesthetic novelty.
+## Tactile Feedback
 
-4. **Familiarity Beats Novelty**
-   - New users should feel oriented in seconds. Returning users should feel ownership.
-   - "I know where everything is" > "This looks cool."
+Use interaction feedback to make software feel responsive and trustworthy:
 
-5. **Calm Is the Default State**
-   - Motion, color, and interaction are used like seasoning — not like sauce. The interface should never feel rushed, loud, or anxious.
+- Hover, focus, active, loading, success, error, and disabled states should be
+  perceptible.
+- A restrained shake can signal an invalid, blocked, or unsaved action after a
+  user initiates it. Explain the reason and provide a reduced-motion-safe
+  alternative.
+- Do not animate merely to prove that an interface is alive.
 
----
+## Agent-Ready Gate
 
-## Cosmic System: Visual Signature
+Before retaining a visual decision, ask:
 
-- **Dominant**: Neutral grays, off-whites, deep charcoals.
-- **Accents**: Cosmic blues, muted purples, indigo / nebula tones. Used sparingly — think night sky through a clean window, not a galaxy wallpaper.
-- **Typography**: Clear, modern sans-serif (Inter / SF-like). Weight contrast and line height carry personality, not novelty fonts.
-- **Motion**: Hover, focus, and transitions feel tactile, not playful. Nothing bounces, nothing wiggles.
+1. Does it improve orientation, ease of use, or an intentional emotional cue?
+2. Does it maintain the project's hierarchy, constraints, and design system?
+3. Is it specific to this product rather than a model, library, or personal
+   default?
 
-For detailed color and typography decisions, refer to the [`frontend-design` skill](../skills/ui-ux-design/frontend-design/SKILL.md).
-
----
-
-## Agent-Ready Design Gate
-
-Any design decision must pass all three:
-
-1. Does this improve orientation or ease of use?
-2. Does this maintain calm and hierarchy?
-3. Does this subtly reinforce familiarity or confidence?
-
-If even one is "no" → reject.
-
----
-
-## Execution Stack (Sparks-Specific)
-
-### Step 1: Theme Foundation (`index.css`)
-
-- Define CSS variables for colors using **OKLCH**.
-- Define `--radius` for consistent rounding.
-- Import Tailwind and animations.
-- Rule: No bold primary colors. Use sophisticated, slightly desaturated tones.
-
-### Step 2: Component Strategy
-
-- Base: **Shadcn/ui**
-- Typography: Google Fonts (Inter, Outfit, Roboto)
-- Space: Generous padding/margins — breathing room is a design element.
-
-### Step 3: Interaction Design
-
-- Every click needs a reaction (hover state, active state).
-- Physics: Use **framer-motion** for entrances and layout shifts.
-- Speed: Interactions must feel instantaneous (<100ms perception threshold).
-
-### Step 4: PRD First
-
-Always generate `src/prd.md` before writing code:
-
-- Mission Statement
-- Visual Tone (Playful? Serious? Cosmic?)
-- Color Strategy
-- Typography System
-
----
-
-## Technical Notes
-
-- **Input IDs**: Always use kebab-case IDs for state persistence.
-- **Assets**: Explicitly import images/media — no lazy references.
+If any answer is no, remove it, revise it, or record why this project needs the
+exception.

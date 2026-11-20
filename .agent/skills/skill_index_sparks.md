@@ -9,12 +9,16 @@
 
 _Aesthetics, motion, accessibility, and user psychology._
 
+- `ui-ux-design/design-governance/SKILL.md` — Decision hierarchy for human-centered, project-specific UI; apply before visual direction, implementation, or critique.
+- `jmo/animate/SKILL.md` — Focused motion implementation beneath Impeccable direction and project tokens; `/animate` remains available.
+- Impeccable owns discovery, polish, and visual iteration. Its shape/polish/live workflows selectively load attributed interview, better-ui, and Agentation material from `.agent/protocols/references/jmo/`; those references are not separate skills or commands.
 - `ui-ux-design/frontend-design/SKILL.md` — The core rules for building modern interfaces (layout, color, typography).
 - `ui-ux-design/designing-ui/SKILL.md` — Micro-interactions, states, animations.
 - `ui-ux-design/ui-ux-pro-max/SKILL.md` — High-end UI audits, OKLCH colors, glassmorphism, Framer Motion.
 - `ui-ux-design/web-design-guidelines/SKILL.md` — Accessibility standards and core web design principles.
 - `ui-ux-design/brand-identity/SKILL.md` — Defining and sticking to a consistent aesthetic logic.
 - `ui-ux-design/responsive-design/SKILL.md` — Ensuring perfect cross-device layouts.
+- `ui-ux-design/photograph/SKILL.md` — Automated UI photoshoot, mobile viewport framing, and screen traversal for portfolio mockups; `/photograph` command.
 
 ## ⚙️ Front-End Web Tech
 

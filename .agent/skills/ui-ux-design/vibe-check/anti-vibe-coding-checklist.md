@@ -42,6 +42,14 @@
 - [ ] Responsive across all device sizes
 - [ ] Performance is optimized (fast loading times)
 
+### Content & Launch Hygiene
+
+- [ ] Copy states what the product does, not what it aspires to
+- [ ] Testimonials, logos, and stats are real and attributable
+- [ ] Every link, button, and social icon goes somewhere real
+- [ ] Every interactive component actually works (tabs, accordions, carousels, modals, theme toggle)
+- [ ] Page title, meta description, OG image, and favicon are set per route
+
 ### Code Vibe & Maintainability
 
 - [ ] Variable names are human-readable (no `data`, `obj`, `item`)
@@ -49,6 +57,7 @@
 - [ ] Code has vertical breathing room (logical paragraphs)
 - [ ] No premature optimization ("clever" code)
 - [ ] Respects existing file context/style
+- [ ] No stubs, pseudocode, or mock data left in paths that read as complete
 
 ---
 
@@ -63,8 +72,8 @@
 - Wastes development time
 - Introduces bugs in solved problems
 - Harder to maintain custom solutions
-  p
-  **The Fix:**
+
+**The Fix:**
 
 - **Authentication:** Use NextAuth, Clerk, or Supabase Auth
 - **Payments:** Use Stripe, PayPal, or Paddle SDKs
@@ -102,11 +111,14 @@
 
 2. **Lock down visual rules early:**
 
+   The shape below is the point — a named token per decision, defined before any
+   component is written. The *values* are an example, not a recommendation.
+
    ```css
-   /* Define design tokens first */
+   /* Example only — values come from the project's authority (see note below) */
    :root {
      --color-primary: #3b82f6;
-     --color-secondary: #8b5cf6;
+     --color-secondary: #8b5cf6; /* Sparks dialect accent — opted in, not a default */
      --spacing-unit: 8px;
      --font-heading: "Inter", sans-serif;
      --font-body: "Inter", sans-serif;
@@ -114,6 +126,18 @@
      --radius-md: 8px;
    }
    ```
+
+   > **Why this does not contradict §2.5.** These values are a legal outcome of
+   > the decision hierarchy in
+   > [design-governance](../design-governance/SKILL.md) — specifically the
+   > opted-in personal dialect in
+   > [sparks_design_system.md](../../../personas/sparks_design_system.md), which
+   > permits indigo/muted-purple accents and familiar sans faces *when chosen
+   > deliberately*. §2.5 flags the same hues when they arrive as an
+   > unexamined default, carry the primary brand weight as a gradient, and
+   > co-occur with the rest of the template cluster. Declared intent is the
+   > difference — record it in the project brief or design system so a later
+   > audit can tell the two apart.
 
 3. **Consider all UI states:**
    - Empty state (no data yet)
@@ -244,6 +268,22 @@ export function Button({ variant = 'primary', size = 'md', children }) {
 - Strips your application of unique brand identity
 - Users instantly recognize the "AI template" look, damaging credibility
 - Makes the product feel homogeneous and cheap
+
+**Detection Signals** — *flag when 3+ co-occur, not on any single one:*
+
+- Violet/indigo gradient (roughly `#6366f1`–`#8b5cf6`) carrying the primary brand weight
+- Three-column feature grid with icons sitting in colored circles
+- Centered text in more than ~60% of containers
+- One large border-radius (16px+) applied uniformly, with no size hierarchy between cards, inputs, and buttons
+- Generic hero copy — "Unlock the power of…", "Your all-in-one solution for…"
+- Emoji standing in for iconography
+- Decorative floating blobs or gradient orbs with no compositional purpose
+- A sparkle motif (✨ or a sparkle glyph) used as the marker for "AI", "new", or "premium" — in hero text, buttons, pricing tiers, and footer alike
+- **Radius entropy** — the mirror image of the uniform-radius tell: four or more unrelated radii across one surface (`4px` input, `12px` card, `32px` pill button, square image), with no rule explaining which gets which
+- Inverted icon-to-text scale — a 48px+ icon paired with body text small enough to read as a caption, so the decoration outranks the content
+- Semi-transparent blurred header where the blur is doing the work a border or contrast step should do, leaving nav text below 4.5:1 over some scroll positions
+
+Any one of these can be a deliberate, correct choice. The tell is the *cluster* — it means the design was accepted as generated rather than authored. Before flagging a palette or type choice, check whether the project has *declared* it (brief, design system, or opted-in dialect); a recorded decision is authorship, not slop.
 
 **The Fix:**
 
@@ -587,6 +627,186 @@ const users = await db.user.findMany({
 
 ---
 
+## Part 6: Content, Copy & Launch Hygiene
+
+> The cheapest tells to fix and the ones users hit first. Everything here is
+> **verifiable** — a link either resolves or it does not, a tag either exists or
+> it does not. Unlike the stylistic signals, report these per instance and state
+> them as fact, not judgment.
+
+### 6.1 Aspirational Copy (The Empty Promise)
+
+**The Problem:** Headlines that describe a feeling instead of a product — "Build
+your dreams", "Launch faster", "Create without limits", "Where ideas become
+reality", "The future of *something*".
+
+**Threshold:** flag the hero and any section header that survives the swap test.
+
+**The test:** substitute a competitor's name, or a product from an unrelated
+industry. If the line still reads fine, it says nothing. A real headline breaks
+when you swap the subject.
+
+**Why It Matters:**
+
+- The hero is the one block guaranteed to be read; spending it on nothing is the
+  most expensive copy mistake available
+- Buzzword stacking ("AI-powered platform for modern teams") signals the author
+  could not name the value either
+- It is the fastest read available on whether a page was authored or generated
+
+**The Fix:**
+
+- One concrete promise: what it does, for whom, and what changes as a result
+- Name the mechanism, not the category — "turns X into Y" beats "leverages Z"
+- Cut adjective pairs to one; cut hedges entirely
+- If the value proposition cannot be written in a sentence, the problem is the
+  product definition, not the copy
+
+---
+
+### 6.2 Fabricated Social Proof
+
+**The Problem:** Testimonials, logos, ratings, or usage stats that were invented
+to fill a section.
+
+**Threshold:** report every instance. This is a factual and reputational defect,
+not a style call.
+
+**What to look for:**
+
+- Generic quotes with nothing product-specific in them — "Helped me so much",
+  "A total game changer"
+- First name plus initial ("Sarah P."), no role, no company, no link
+- Avatars from an AI face generator or a stock set — or the same face reused
+  under two names
+- Several quotes sharing one sentence rhythm, because one model wrote all of them
+- Round, unsourced numbers — "10,000+ happy customers" on a pre-launch site
+- Company logos used without permission as implied customers
+
+**Why It Matters:** Fabricated proof is the one item on this list that carries
+legal and reputational risk, not just polish. It is also trivially detectable by
+a user who clicks once.
+
+**The Fix:**
+
+- Ship with no testimonial section rather than a fake one. An empty slot reads as
+  early; a fake one reads as dishonest
+- Real quotes carry a full name, role, company, and a link
+- Replace unearned proof with something true: a changelog, a live demo, an open
+  roadmap, a specific outcome from your own use
+- If a section is a design placeholder, mark it visibly as such and make it
+  impossible to ship by accident
+
+---
+
+### 6.3 Dead Ends (Links, Buttons & Controls That Do Nothing)
+
+**The Problem:** Interactive elements that exist visually but not functionally.
+
+**Threshold:** report every instance. This is a smoke test with a binary result.
+
+**What to look for:**
+
+| Kind | The tell |
+| --- | --- |
+| **Placeholder href** | `href="#"`, `href=""`, or `href="javascript:void(0)"` on anything presented as a real link |
+| **Platform-root social link** | Icon points at `twitter.com` or `instagram.com` rather than the actual account — or at a 404'd handle |
+| **Inert control** | A carousel that does not slide, tabs that do not switch, an accordion that does not open, a modal with no working close, a theme toggle wired to nothing |
+| **Orphan CTA** | A button with no handler, or a handler that is an empty function or a lone `console.log` |
+| **Missing route** | An internal link to a path that was never created |
+
+**Why It Matters:** A dead control is worse than an absent one — it converts
+interest into a failed action. Footer social icons are the most-shipped instance
+because they are added as a set and verified as a set, which is to say never.
+
+**The Fix:**
+
+- Enumerate every `href`, `onClick`, and interactive component, then actuate each
+  one. No visual inspection substitutes for a click
+- Delete the icon rather than pointing it at `#`. An absent platform reads as a
+  choice; a dead icon reads as abandonment
+- Internal links: check each path resolves against the router
+- Any control that is intentionally not-yet-wired must be disabled with a visible
+  reason, never left live
+
+---
+
+### 6.4 Missing Launch Metadata
+
+**The Problem:** Shipping without the tags that determine how the page appears
+everywhere it is not the page.
+
+**Threshold:** report every missing item, per route.
+
+**Checklist:**
+
+- [ ] `<title>` is route-specific — not "Home", not the framework default, not
+      the repo name
+- [ ] Meta description exists and is written for a human, not stuffed
+- [ ] OG image exists, is the right aspect ratio, and renders legibly at
+      thumbnail size
+- [ ] `og:title`, `og:description`, `og:url`, and Twitter card tags set
+- [ ] Favicon present in the sizes the target platforms request — and not the
+      framework's stock icon
+- [ ] `lang` attribute set on `<html>`
+- [ ] Canonical URL set where duplicates are possible
+- [ ] No `noindex` left over from staging on a page meant to be indexed
+
+**Why It Matters:** These are invisible in local development and unavoidable in
+production — the first link anyone shares exposes all of them at once. `Home` in
+a browser tab, or a blank rectangle in a Slack unfurl, is the most public
+possible statement that the project was never launched, only deployed.
+
+**The Fix:** Treat metadata as part of the route definition, not a pre-launch
+chore. Any framework worth using supports per-route metadata co-located with the
+page; use it, and make a missing OG image a build warning.
+
+---
+
+### 6.5 Copy That Was Never Proofread
+
+**The Problem:** Small text errors in the low-attention regions — footer, legal
+line, empty states, error messages.
+
+**Threshold:** report every instance; these are unambiguous.
+
+**What to look for:**
+
+- Mangled boilerplate — "All right reversed", or "All Rights Reserved" with the
+  year hardcoded to a past year
+- Unfilled template variables shipped literally — "Copyright 2024 YourSiteName",
+  "Made by Me", "Created by yourbrand"
+- Lorem ipsum, "TODO", or "Lorem" surviving into a live view
+- Placeholder contact details — `hello@example.com`, `+1 234 567 890`
+- Error and empty states left at framework defaults, or written in stack-trace
+  voice
+
+**Why It Matters:** Footer text is where a reader looks to decide whether anyone
+is home. It is also the region no one re-reads, which is exactly why an error
+there gets read as representative of the whole build.
+
+**The Fix:**
+
+- Derive the year (`new Date().getFullYear()`), never hardcode it
+- Grep the built output for `example.com`, `Lorem`, `TODO`, `YourSite`,
+  `placeholder`, and the framework's default strings before every release
+- Write empty and error states in the same voice as the rest of the product; they
+  are the states users hit while already frustrated
+
+---
+
+### Quick Reference: Content & Launch Checklist
+
+- [ ] Hero copy fails the swap test — it could not describe another product
+- [ ] No fabricated testimonials, logos, ratings, or usage numbers
+- [ ] Every `href` and `onClick` actuated by hand; no `#` links, no inert controls
+- [ ] Every interactive component operated once in a browser, at mobile width too
+- [ ] Per-route title, description, OG image, and favicon present and legible
+- [ ] Built output grepped for placeholder strings and stale years
+- [ ] Empty and error states written, not defaulted
+
+---
+
 ## Usage Guidelines
 
 ### When to Use This Checklist
@@ -622,11 +842,162 @@ const users = await db.user.findMany({
 
 ---
 
-## Sources
+## 🤖 AI Slop Signals
 
-This checklist synthesizes research from:
+> These are lightweight structural checks for code that *works* but carries signs of uncurated AI generation. The goal is not to auto-fix — it is to surface patterns that will quietly hurt the project later and hand the decision to you.
+>
+> **Audit posture**: Flag and explain. Never silently change. Human decides.
 
-1. "10 Lessons from Vibe Coding My First SaaS" (Technical patterns)
-2. "5 Mistakes People Make When Vibe Coding Apps" (Design-first principles)
-3. "7 UI/UX Mistakes That SCREAM You're a Beginner" (UX anti-patterns)
-4. SaaS UI/UX Best Practices (Industry standards)
+### How to run these without drowning in false positives
+
+Every signal below is written as *structure*, not as a keyword match. Read the code and judge the shape; do not grep for a string and report the hit.
+
+Three rules keep this useful:
+
+1. **Threshold over instance.** A single match is noise. Report a signal when it clusters — 3+ occurrences in a file, or 2+ independent indicators pointing the same way. Each signal states its own threshold.
+2. **Intent beats pattern.** A deliberate choice that happens to match a pattern is not slop. If the surrounding code shows the author knew what they were doing, don't flag it.
+3. **Confidence is part of the finding.** Phantom imports and missing modules are verifiable facts — state them plainly. Stylistic tells are judgment — mark them as such and keep them out of the "Major Vibe Killers" section.
+
+If a check would produce more than ~5 findings of the same signal, report the pattern once with a count instead of enumerating every instance.
+
+---
+
+### Signal 1: Phantom Dependencies
+
+**The question**: Does everything this code references actually exist?
+
+**Threshold**: report every instance. These are verifiable facts, not judgment calls.
+
+**What to look for** — four distinct failures, in increasing order of difficulty to spot:
+
+| Kind | The tell |
+| --- | --- |
+| **Phantom dependency** | `import` of a package not listed in `package.json` / `requirements.txt` / `pyproject.toml` — or one that resolves only because it's a transitive dep, and would break on a fresh install |
+| **Phantom module** | An internal path that was never created — `from .utils.helpers import format_data` where `utils/helpers` doesn't exist on disk |
+| **Phantom symbol** | A real module, but the specific function/class/export doesn't exist in it |
+| **Signature mismatch** | A real function called with the wrong argument count, order, or types |
+
+**Why it matters**: AI generators confidently hallucinate library names, invent plausible file paths, and call functions that were described but never written. This is a silent time bomb — everything works on your machine until it doesn't. The last two are the dangerous ones: they survive a cursory read because the import line itself looks fine.
+
+**Flag format**:
+```
+⚠️ Phantom Ref: `[name]` is referenced in [file:line] but [does not exist in <manifest/module/disk>].
+   → Install/create it, or remove the reference if it was hallucinated.
+   → Your call.
+```
+
+---
+
+### Signal 2: Clone Clusters (Copy-Paste Logic)
+
+**The question**: Is the same logic appearing in 3+ places?
+
+**Threshold**: 3+ near-identical blocks. Two is a coincidence; three is a pattern that will diverge.
+
+**What to look for**:
+- Near-identical functions or components with only minor variable name differences
+- The same conditional logic (e.g., a null check, a date formatter) repeated across files
+- Identical CSS class patterns duplicated across multiple component files
+
+**Why it matters**: AI generation loves to be "complete" by duplicating. Each clone is a future bug waiting to diverge. When one gets fixed, the others won't.
+
+**Flag format**:
+```
+⚠️ Clone Cluster: [logic description] appears ~[N] times in [files].
+   → Worth abstracting into a shared util/hook/component if this area will change.
+   → Your call — only worth the effort if this logic is likely to evolve.
+```
+
+---
+
+### Signal 3: Over-Abstraction (Single-Use Utilities)
+
+**The question**: Does this file or function exist *only* to be called once — or not at all?
+
+**Threshold**: report per-item, but only where the abstraction has no stated reuse plan.
+
+**What to look for**:
+- A dedicated `utils/` file for a helper that is imported exactly once
+- A wrapper component that adds no logic — just re-renders one child
+- An interface or type that is defined and used only in one file
+- **Orphan code**: a new file that *nothing* references. Exclude the legitimate cases — tests, entry points, and filesystem-routed files (Next.js `app/**/page.*`, `route.*`, and similar) are referenced by convention, not by import
+
+**Why it matters**: AI generators love to feel "architectural." They create structure for its own sake. Single-use abstractions add file count, cognitive overhead, and import chains — without providing any reuse benefit.
+
+**Flag format**:
+```
+⚠️ Over-Abstraction: `[function/file name]` is only called in one place ([file]).
+   → Is it likely to be reused? If not, inline it to reduce indirection.
+   → Your call.
+```
+
+---
+
+### Signal 4: Stylometric Predictability ("AI Tell")
+
+**The question**: Does the code read like it was written by the same robot?
+
+**Threshold**: 3+ instances in one file, or a pattern holding across 3+ files. One templated function is not a finding.
+
+#### 4a. Structural tells
+
+- Every function follows the exact same naming pattern (`handleX`, `processX`, `manageX` for everything)
+- Every component has an identical structure: props → state → effect → return JSX, with no variation
+- Hyper-symmetrical code — every branch returns the same shape, every list has the same length
+- Section-divider comments carving one file into labelled zones (`// ===== HELPERS =====`)
+- A single file past ~300 lines holding 3+ unrelated responsibilities
+
+#### 4b. Prose tells (comments and docstrings only)
+
+- **Narrative comments** restating the line below them — `// Loop through items` above `items.forEach(...)`. This is the highest-signal tell in the whole section
+- Docstrings that open with "This function…" and then restate the signature
+- Parameter docs that restate the parameter name ("`userId` — The user ID")
+- **Register mismatch**: essay vocabulary in code comments — *delve, robust, leverage, seamlessly, paramount, foster, meticulously, comprehensive, crucial*. Flag at 3+ across a file's comments, or 2+ inside a single comment
+
+> The word list is a starting point, not a ban list. These words are perfectly good English and legitimate in real prose — the signal is *density in comments*, where they almost never appear in human-written code. Never flag them in UI copy, docs, or strings.
+
+#### 4c. Unfinished work — *escalate these*
+
+Unlike 4a and 4b, these are defects, not style. Route them to **Major Vibe Killers**, not the AI Slop Signals section:
+
+- Stub markers left in a delivered path: `raise NotImplementedError`, `pass  # placeholder`, `// implement`, `// TODO: handle this`
+- Pseudocode standing in for implementation — `FOREACH` / `ENDFOR` / `ENDIF`, or a comment like `// do something here` where logic belongs
+- Hardcoded mock data returned from something presented as real — `return [{ id: 1, name: "John Doe" }]`
+- Swallowed errors: empty `catch {}`, bare `except:`, `console.log` used as the error handler, a `return` inside `finally`
+
+**Why it matters**: 4a and 4b signal low curation, not broken code — but they make a codebase feel machine-authored and harder to extend without the AI. 4c is different: it is unfinished work that reads as finished, which is the single most expensive thing an AI agent produces.
+
+**Flag format**:
+```
+ℹ️ AI Tell: [specific pattern] in [files], ~[N] instances.
+   → No immediate action needed. Flag for style review if this area grows.
+   → Your call.
+
+🚫 Unfinished: [stub/pseudocode/mock/swallowed error] at [file:line] sits in a path that reads as complete.
+   → Implement it or mark it explicitly as unimplemented.
+```
+
+---
+
+### Quick Reference: Slop Signal Checklist
+
+- [ ] No phantom references — every import, module, symbol, and call signature resolves
+- [ ] No 3+ near-identical logic blocks that should be shared
+- [ ] No single-use utility files with no reuse plan, and no orphan files nothing references
+- [ ] Code reads like a human wrote it, not a completion engine
+- [ ] Comments say *why*, and none of them carry essay vocabulary
+- [ ] **No stubs, pseudocode, mock data, or swallowed errors in any path that reads as complete**
+- [ ] UI shows fewer than 3 template-clone indicators (see §2.5)
+
+---
+
+### Provenance
+
+The concrete detection criteria in this section and in §2.5 are adapted from two open-source AI-slop detectors, both MIT-licensed:
+
+- [`qinnovates/vibecheck-slop-stopper`](https://github.com/qinnovates/vibecheck-slop-stopper) — the phantom-reference taxonomy, the visual-slop indicator set, and the co-occurrence threshold method
+- [`scanaislop/aislop`](https://github.com/scanaislop/aislop) — the narrative-comment tell, the unfinished-work grouping, and the scan → triage → human-decides posture
+
+Neither tool is a dependency here. The rules were harvested as *criteria* and rewritten as structural judgment, because a regex reports a string match while an agent can read intent — and intent is what separates a deliberate choice from slop. Treat the specifics as a starting point that should drift toward whatever this project actually keeps getting wrong.
+
+---

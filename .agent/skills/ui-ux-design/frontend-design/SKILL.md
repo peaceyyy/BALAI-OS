@@ -67,7 +67,8 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 | Dark background + neon glow | Overused, "AI look" | What does the BRAND actually need? |
 | **Rounded everything** | Generic/Safe | Where can I use sharp, brutalist edges? |
 
-> 🔴 **"Every 'safe' structure you choose brings you one step closer to a generic template. TAKE RISKS."**
+> 🔴 **Do not accept a generic template by reflex. Take risks only when they
+> serve the product, its users, and the intended emotional register.**
 
 ---
 
@@ -279,7 +280,7 @@ Duration based on:
 | Entering | Ease-out | Decelerate, settle in |
 | Leaving | Ease-in | Accelerate, exit |
 | Emphasis | Ease-in-out | Smooth, deliberate |
-| Playful | Bounce | Fun, energetic |
+| Playful or physical metaphor | Spring/bounce, sparingly | Only when the motion reinforces the product's character or a physical metaphor |
 
 ### Performance
 
@@ -334,11 +335,17 @@ For animation patterns: [animation-guide.md](animation-guide.md), for advanced: 
 
 - **Same colors every project**
 - **Dark + neon as default**
-- **Purple/violet everything (PURPLE BAN ✅)**
+- **Purple/violet used as an unexamined default, especially all-over gradients**
 - **Bento grids for simple landing pages**
 - **Mesh Gradients & Glow Effects**
 - **Same layout structure / Vercel clone**
 - **Not asking user preferences**
+
+Purple, gradients, dark themes, and familiar fonts are not banned. They require
+an explicit reason grounded in the project direction rather than model habit.
+For tactile feedback, a short subtle shake can be appropriate for a
+user-initiated blocked or invalid action; pair it with clear non-motion feedback
+and respect reduced-motion preferences.
 
 ### ❌ Dark Patterns (Unethical)
 
