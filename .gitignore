@@ -1,3 +1,12 @@
 /.vscode
-**/learning_profile.md
+.claude/
 
+**/learning_profile.md
+**/writing_profile.md
+.claude/settings.local.json
+.serena/
+.artifacts/*
+misc/
+artifacts/
+__pycache__/
+*.py[cod]
