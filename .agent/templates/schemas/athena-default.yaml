@@ -22,21 +22,21 @@ artifacts:
     optional: false
 
   - id: roadmap
-    generates: .athena/roadmap.md
+    generates: .agent/roadmap.md
     requires: [specification]
     description: Phase breakdown with conversation boundaries
     persona: Kairou
     optional: false
 
   - id: phase-dependencies
-    generates: .athena/changes/*/phases/*/dependencies.yaml
+    generates: .agent/changes/*/phases/*/dependencies.yaml
     requires: [roadmap]
     description: Per-phase file dependency schemas
     persona: Kairou
     optional: false
 
   - id: tasks
-    generates: .athena/changes/*/phases/*/tasks.md
+    generates: .agent/changes/*/phases/*/tasks.md
     requires: [phase-dependencies]
     description: Task breakdown with progress tracking
     persona: Kairou (auto-generated)

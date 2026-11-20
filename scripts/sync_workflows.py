@@ -3,11 +3,50 @@ import re
 import shutil
 import argparse
 import sys
+import json
+import hashlib
+
+from sync_validation import preflight_portable_tree, verify_managed_targets
 
 
 LEGACY_TARGET_ALIASES = {
     "inject-debugger": ["debug-deploy"],
 }
+
+def discover_workflow_names(workflow_dir):
+    """List every portable workflow name, using the same filter as the other targets."""
+    names = []
+    for filename in sorted(os.listdir(workflow_dir)):
+        if not filename.endswith(".md") or filename.startswith("archive"):
+            continue
+        names.append(os.path.splitext(filename)[0])
+    return names
+
+CODEX_SYNC_MARKER = "<!-- Managed by BALAI Codex workflow sync. -->"
+CODEX_SKILL_SYNC_MARKER = "<!-- Managed by BALAI Codex skill sync. -->"
+
+CLAUDE_CODE_WORKFLOW_SYNC_MARKER = "<!-- Managed by BALAI Claude Code workflow sync. -->"
+
+# The portable source retained its historical doubled command name, while the
+# existing Codex wrapper intentionally exposes the simpler `/impeccable` name.
+CODEX_WORKFLOW_TARGET_NAMES = {
+    "impeccable-impeccable": "impeccable",
+}
+
+CODEX_UI_SKILLS = (
+    "ui-ux-design/frontend-design",
+    "ui-ux-design/design-governance",
+    "ui-ux-design/vibe-check",
+)
+
+
+def codex_global_publish_retired():
+    """Refuse writes to Codex's user-global skill directory for BALAI content."""
+    print("❌ Codex user-global BALAI publishing is retired.")
+    print("   Bootstrap the project with `python boot_agent.py <path_to_project>`;")
+    print("   its root AGENTS.md bridge routes Codex to .agent/.")
+    print("   Existing ~/.codex/skills BALAI copies were not changed.")
+    return False
 
 
 def parse_frontmatter(content):
@@ -65,9 +104,457 @@ def clean_source_content(content):
 
     return body.strip()
 
-def sync_workflows(project_root, target_selection=None, force_mode=False, dry_run=False):
+
+def source_marker(source_path, content):
+    """Return a stable marker that exposes the portable source and its revision."""
+    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    return f"<!-- Source: {source_path} | SHA256: {digest} -->"
+
+
+def render_codex_skill(workflow_name, target_name, description, body, source_content):
+    """Wrap one portable BALAI workflow in Codex skill metadata."""
+    frontmatter = "\n".join((
+        "---",
+        f"name: workflow-{target_name}",
+        f"description: {json.dumps(description)}",
+        "---",
+    ))
+    return "\n\n".join((
+        frontmatter,
+        CODEX_SYNC_MARKER,
+        source_marker(f".agent/workflows/{workflow_name}.md", source_content),
+        f"# BALAI Workflow: /{target_name}",
+        "This is a Codex wrapper for the portable BALAI workflow below. "
+        "Use the active Codex tools and approval rules; do not assume "
+        "Antigravity-only commands or connectors are available.",
+        body.strip(),
+        "",
+    ))
+
+
+def next_backup_path(path):
+    """Return a non-destructive backup path for an adopted Codex target."""
+    candidate = f"{path}.pre-balai-sync.bak"
+    index = 1
+    while os.path.exists(candidate):
+        candidate = f"{path}.pre-balai-sync.{index}.bak"
+        index += 1
+    return candidate
+
+
+def ensure_directory(path, dry_run):
+    """Create a directory only for a real sync, never during preview."""
+    if os.path.isdir(path):
+        return True
+    if dry_run:
+        print(f"  Would create: {path}")
+        return True
+    try:
+        os.makedirs(path, exist_ok=True)
+        return True
+    except OSError as error:
+        print(f"  ❌ Could not create directory: {error}")
+        return False
+
+
+def sync_codex_workflows(workflow_dir, dry_run=False, adopt=False):
+    """Sync managed Codex workflow wrappers while preserving manual files by default."""
+    return codex_global_publish_retired()
+
+
+def _legacy_sync_codex_workflows(workflow_dir, dry_run=False, adopt=False):
+    """Historical implementation retained temporarily for reviewed cleanup work."""
+    codex_home = os.environ.get("CODEX_HOME", os.path.expanduser("~/.codex"))
+    target_root = os.path.join(codex_home, "skills", "workflow-prompts")
+
+    selected_workflows = discover_workflow_names(workflow_dir)
+
+    print(f"\n📍 Target: Codex workflows ({target_root})")
+    if not ensure_directory(target_root, dry_run):
+        return False
+
+    updated = 0
+    unchanged = 0
+    protected = 0
+
+    for workflow_name in selected_workflows:
+        source_path = os.path.join(workflow_dir, f"{workflow_name}.md")
+        if not os.path.exists(source_path):
+            print(f"  ❌ Missing workflow source: {workflow_name}.md")
+            continue
+
+        with open(source_path, "r", encoding="utf-8") as source_file:
+            source_content = source_file.read()
+
+        target_name = CODEX_WORKFLOW_TARGET_NAMES.get(workflow_name, workflow_name)
+        skill_directory = os.path.join(target_root, f"workflow-{target_name}")
+        target_path = os.path.join(skill_directory, "SKILL.md")
+        description = extract_source_description(source_content) or workflow_name
+        rendered_skill = render_codex_skill(
+            workflow_name,
+            target_name,
+            description,
+            clean_source_content(source_content),
+            source_content,
+        )
+
+        existing_content = None
+        if os.path.exists(target_path):
+            with open(target_path, "r", encoding="utf-8") as target_file:
+                existing_content = target_file.read()
+
+        is_managed = bool(existing_content) and CODEX_SYNC_MARKER in existing_content
+        if existing_content and not is_managed:
+            if not adopt:
+                print(f"  ⚠️  Preserved manually authored skill: workflow-{target_name}")
+                protected += 1
+                continue
+            if dry_run:
+                print(f"  Would adopt and back up: workflow-{target_name}")
+            else:
+                backup_path = next_backup_path(target_path)
+                shutil.copy2(target_path, backup_path)
+                print(f"  Backed up manual skill: {backup_path}")
+
+        if existing_content and is_managed and existing_content != rendered_skill and not dry_run:
+            backup_path = next_backup_path(target_path)
+            shutil.copy2(target_path, backup_path)
+            print(f"  Backed up managed skill before update: {backup_path}")
+
+        if existing_content == rendered_skill:
+            unchanged += 1
+            continue
+
+        if dry_run:
+            updated += 1
+            continue
+
+        os.makedirs(skill_directory, exist_ok=True)
+        with open(target_path, "w", encoding="utf-8") as target_file:
+            target_file.write(rendered_skill)
+        updated += 1
+
+    action = "Would sync" if dry_run else "Synced"
+    print(
+        f"  ✨ {action} {updated} workflows "
+        f"({unchanged} unchanged, {protected} manually protected)."
+    )
+    return True
+
+
+def render_codex_skill_source(source_content, source_path):
+    """Preserve a portable SKILL.md while adding Codex sync provenance."""
+    frontmatter_match = re.match(r'^---\s*\n.*?\n---\s*\n?', source_content, re.DOTALL)
+    marker = source_marker(source_path, source_content)
+    if frontmatter_match:
+        return (
+            source_content[:frontmatter_match.end()].rstrip()
+            + "\n\n"
+            + CODEX_SKILL_SYNC_MARKER
+            + "\n"
+            + marker
+            + "\n\n"
+            + source_content[frontmatter_match.end():].lstrip()
+        )
+    return f"{CODEX_SKILL_SYNC_MARKER}\n{marker}\n\n{source_content}"
+
+
+def managed_skill_files(source_directory):
+    """List portable skill files that should be mirrored into Codex."""
+    files = []
+    for root, dirs, filenames in os.walk(source_directory):
+        dirs[:] = [name for name in dirs if name not in {"agents", "__pycache__"}]
+        for filename in filenames:
+            if filename.endswith(".pyc"):
+                continue
+            absolute_path = os.path.join(root, filename)
+            files.append(os.path.relpath(absolute_path, source_directory))
+    return sorted(files)
+
+
+def skill_files_match(source_directory, target_directory, source_files, rendered_skill):
+    """Check the full managed surface, not only the wrapper file."""
+    target_skill_path = os.path.join(target_directory, "SKILL.md")
+    if not os.path.isfile(target_skill_path):
+        return False
+    with open(target_skill_path, "r", encoding="utf-8") as target_file:
+        if target_file.read() != rendered_skill:
+            return False
+
+    manifest_path = os.path.join(target_directory, ".balai-managed-files.json")
+    if not os.path.isfile(manifest_path):
+        return False
+    with open(manifest_path, "r", encoding="utf-8") as manifest_file:
+        if json.load(manifest_file).get("files") != source_files:
+            return False
+
+    for relative_file in source_files:
+        if relative_file == "SKILL.md":
+            continue
+        source_file_path = os.path.join(source_directory, relative_file)
+        target_file_path = os.path.join(target_directory, relative_file)
+        if not os.path.isfile(target_file_path):
+            return False
+        with open(source_file_path, "rb") as source_file, open(target_file_path, "rb") as target_file:
+            if source_file.read() != target_file.read():
+                return False
+    return True
+
+
+def sync_codex_ui_skills(project_root, dry_run=False, adopt=False):
+    """Mirror selected portable UI skills into the global Codex user skill directory."""
+    return codex_global_publish_retired()
+
+
+def _legacy_sync_codex_ui_skills(project_root, dry_run=False, adopt=False):
+    """Historical implementation retained temporarily for reviewed cleanup work."""
+    codex_home = os.environ.get("CODEX_HOME", os.path.expanduser("~/.codex"))
+    source_root = os.path.join(project_root, ".agent", "skills")
+    target_root = os.path.join(codex_home, "skills")
+
+    print(f"\n📍 Target: Codex UI skills ({target_root})")
+    if not ensure_directory(target_root, dry_run):
+        return False
+
+    updated = 0
+    unchanged = 0
+    protected = 0
+
+    for relative_skill_path in CODEX_UI_SKILLS:
+        source_directory = os.path.join(source_root, relative_skill_path)
+        source_skill_path = os.path.join(source_directory, "SKILL.md")
+        target_directory = os.path.join(target_root, relative_skill_path)
+        target_skill_path = os.path.join(target_directory, "SKILL.md")
+
+        if not os.path.isfile(source_skill_path):
+            print(f"  ❌ Missing portable skill source: {relative_skill_path}")
+            continue
+
+        with open(source_skill_path, "r", encoding="utf-8") as source_file:
+            source_skill_content = source_file.read()
+
+        existing_content = None
+        if os.path.isfile(target_skill_path):
+            with open(target_skill_path, "r", encoding="utf-8") as target_file:
+                existing_content = target_file.read()
+
+        is_managed = existing_content and CODEX_SKILL_SYNC_MARKER in existing_content
+        adopted = False
+        if existing_content and not is_managed:
+            if not adopt:
+                print(f"  ⚠️  Preserved manually authored skill: {relative_skill_path}")
+                protected += 1
+                continue
+            if dry_run:
+                print(f"  Would adopt and back up: {relative_skill_path}")
+            else:
+                backup_directory = next_backup_path(target_directory)
+                shutil.copytree(target_directory, backup_directory)
+                print(f"  Backed up manual skill: {backup_directory}")
+                shutil.rmtree(target_directory)
+                adopted = True
+
+        source_files = managed_skill_files(source_directory)
+        rendered_skill = render_codex_skill_source(
+            source_skill_content,
+            f".agent/skills/{relative_skill_path}/SKILL.md",
+        )
+
+        if is_managed and skill_files_match(
+            source_directory,
+            target_directory,
+            source_files,
+            rendered_skill,
+        ):
+            unchanged += 1
+            continue
+
+        if dry_run:
+            updated += 1
+            continue
+
+        os.makedirs(target_directory, exist_ok=True)
+        previous_manifest_path = os.path.join(target_directory, ".balai-managed-files.json")
+        previous_files = []
+        if not adopted and os.path.isfile(previous_manifest_path):
+            with open(previous_manifest_path, "r", encoding="utf-8") as manifest_file:
+                previous_files = json.load(manifest_file).get("files", [])
+
+        for relative_file in previous_files:
+            if relative_file not in source_files:
+                stale_path = os.path.join(target_directory, relative_file)
+                if os.path.isfile(stale_path):
+                    os.remove(stale_path)
+
+        for relative_file in source_files:
+            source_file_path = os.path.join(source_directory, relative_file)
+            target_file_path = os.path.join(target_directory, relative_file)
+            os.makedirs(os.path.dirname(target_file_path), exist_ok=True)
+            if relative_file == "SKILL.md":
+                with open(target_file_path, "w", encoding="utf-8") as target_file:
+                    target_file.write(rendered_skill)
+            else:
+                shutil.copy2(source_file_path, target_file_path)
+
+        with open(previous_manifest_path, "w", encoding="utf-8") as manifest_file:
+            json.dump(
+                {
+                    "source": f".agent/skills/{relative_skill_path}",
+                    "files": source_files,
+                },
+                manifest_file,
+                indent=2,
+            )
+        updated += 1
+
+    action = "Would sync" if dry_run else "Synced"
+    print(f"  ✨ {action} {updated} UI skills ({unchanged} unchanged, {protected} manually protected).")
+    return True
+
+
+def sync_codex_assets(
+    project_root,
+    workflow_dir,
+    dry_run=False,
+    include_ui_skills=False,
+    adopt=False,
+):
+    """Synchronize portable BALAI assets into Codex."""
+    workflows_ok = sync_codex_workflows(
+        workflow_dir,
+        dry_run=dry_run,
+        adopt=adopt,
+    )
+    skills_ok = True
+    if include_ui_skills:
+        skills_ok = sync_codex_ui_skills(project_root, dry_run=dry_run, adopt=adopt)
+    return workflows_ok and skills_ok
+
+
+def render_claude_skill(workflow_name, description, body, source_content):
+    """Wrap one portable BALAI workflow in a Claude Code skill."""
+    frontmatter = "\n".join((
+        "---",
+        f"name: workflow-{workflow_name}",
+        f"description: {json.dumps(description)}",
+        "---",
+    ))
+    return "\n\n".join((
+        frontmatter,
+        CLAUDE_CODE_WORKFLOW_SYNC_MARKER,
+        source_marker(f".agent/workflows/{workflow_name}.md", source_content),
+        f"# BALAI Workflow: /{workflow_name}",
+        "This is a Claude Code skill wrapper for the portable BALAI workflow below. "
+        "Use Claude Code's native tools and permission model; do not assume "
+        "Antigravity-only commands or MCP servers are configured unless they "
+        "appear in the active tool list.",
+        body.strip(),
+        "",
+    ))
+
+
+def claude_code_target_roots(project_root, target_scope):
+    """Return the requested Claude Code skill target roots as (label, path) pairs."""
+    roots = []
+    if target_scope in ("project", "both"):
+        roots.append(("Project", os.path.join(project_root, ".claude", "skills")))
+    if target_scope in ("user", "both"):
+        roots.append(("User", os.path.expanduser("~/.claude/skills")))
+    return roots
+
+
+def sync_claude_code_workflows(project_root, workflow_dir, dry_run=False, adopt=False, target_scope="both"):
+    """Sync every portable BALAI workflow into Claude Code skills (project and/or user)."""
+    roots = claude_code_target_roots(project_root, target_scope)
+    total_ok = True
+
+    for root_name, target_root in roots:
+        print(f"\n📍 Target: Claude Code workflow skills [{root_name}] ({target_root})")
+        if not ensure_directory(target_root, dry_run):
+            total_ok = False
+            continue
+
+        updated = 0
+        unchanged = 0
+        protected = 0
+
+        for filename in sorted(os.listdir(workflow_dir)):
+            if not filename.endswith(".md") or filename.startswith("archive"):
+                continue
+
+            workflow_name = filename[:-3].strip()
+            source_path = os.path.join(workflow_dir, filename)
+            with open(source_path, "r", encoding="utf-8") as source_file:
+                source_content = source_file.read()
+
+            description = extract_source_description(source_content) or workflow_name
+            rendered_skill = render_claude_skill(
+                workflow_name,
+                description,
+                clean_source_content(source_content),
+                source_content,
+            )
+
+            skill_directory = os.path.join(target_root, f"workflow-{workflow_name}")
+            target_path = os.path.join(skill_directory, "SKILL.md")
+
+            existing_content = None
+            if os.path.exists(target_path):
+                with open(target_path, "r", encoding="utf-8") as target_file:
+                    existing_content = target_file.read()
+
+            is_managed = bool(existing_content) and CLAUDE_CODE_WORKFLOW_SYNC_MARKER in existing_content
+            if existing_content and not is_managed:
+                if not adopt:
+                    print(f"  ⚠️  Preserved manually authored skill: workflow-{workflow_name}")
+                    protected += 1
+                    continue
+                if dry_run:
+                    print(f"  Would adopt and back up: workflow-{workflow_name}")
+                else:
+                    backup_path = next_backup_path(target_path)
+                    shutil.copy2(target_path, backup_path)
+                    print(f"  Backed up manual skill: {backup_path}")
+
+            if existing_content and is_managed and existing_content != rendered_skill and not dry_run:
+                backup_path = next_backup_path(target_path)
+                shutil.copy2(target_path, backup_path)
+                print(f"  Backed up managed skill before update: {backup_path}")
+
+            if existing_content == rendered_skill:
+                unchanged += 1
+                continue
+
+            if dry_run:
+                updated += 1
+                continue
+
+            os.makedirs(skill_directory, exist_ok=True)
+            with open(target_path, "w", encoding="utf-8") as target_file:
+                target_file.write(rendered_skill)
+            updated += 1
+
+        action = "Would sync" if dry_run else "Synced"
+        print(
+            f"  ✨ {action} {updated} workflow skills "
+            f"({unchanged} unchanged, {protected} manually protected)."
+        )
+
+    return total_ok
+
+
+def sync_workflows(
+    project_root,
+    target_selection=None,
+    force_mode=False,
+    dry_run=False,
+    include_ui_skills=False,
+    adopt_codex=False,
+    adopt_claude_code=False,
+    claude_code_scope="both",
+):
     """
-    Synchronizes Workflows to Global VS Code User Workflows and Antigravity Global Workflows.
+    Synchronizes workflows to Copilot, Antigravity, or Claude Code project targets.
     
     Source: .agent/workflows/*.md
     Targets:
@@ -81,6 +568,9 @@ def sync_workflows(project_root, target_selection=None, force_mode=False, dry_ru
     4. Clean source content: remove duplicate description headers
     """
     
+    if target_selection == "codex":
+        return codex_global_publish_retired()
+
     print("=" * 60)
     print("🔄 SYNCING WORKFLOWS")
     print("=" * 60)
@@ -90,6 +580,10 @@ def sync_workflows(project_root, target_selection=None, force_mode=False, dry_ru
     
     if not os.path.exists(workflow_dir):
         print(f"❌ Source not found: {workflow_dir}")
+        return False
+
+    print("\n🔍 PHASE 0: Portable source preflight")
+    if not preflight_portable_tree(project_root, force=force_mode):
         return False
 
     # Define targets
@@ -158,6 +652,15 @@ def sync_workflows(project_root, target_selection=None, force_mode=False, dry_ru
     else:
         print("✅  All workflows passed validation.")
 
+    if target_selection == "claude-code":
+        return sync_claude_code_workflows(
+            project_root,
+            workflow_dir,
+            dry_run=dry_run,
+            adopt=adopt_claude_code,
+            target_scope=claude_code_scope,
+        )
+
     print(f"\n🔄 PHASE 2: Syncing")
     
     for target in targets:
@@ -167,12 +670,34 @@ def sync_workflows(project_root, target_selection=None, force_mode=False, dry_ru
         
         print(f"\n📍 Target: {target_name} ({target_dir})")
         
-        # Create directory if needed
-        if not os.path.exists(target_dir):
-            try:
-                os.makedirs(target_dir)
-                print(f"  ✅ Created directory: {target_dir}")
-            except OSError as e:
+        # Create directory if needed. Existing directories are merge targets.
+        if os.path.exists(target_dir) and not os.path.isdir(target_dir):
+            print(f"  ❌ Target path exists but is not a directory: {target_dir}")
+            print("     Move or rename that file, then rerun sync.")
+            total_success = False
+            continue
+
+        target_access_limited = False
+        try:
+            os.makedirs(target_dir, exist_ok=True)
+        except PermissionError as e:
+            if dry_run:
+                print(f"  ⚠️  Target exists but this runtime cannot inspect it: {e}")
+                print("     Dry-run will estimate sync without preserving target-only metadata.")
+                target_access_limited = True
+            else:
+                print(f"  ❌ Target is not writable from this runtime: {e}")
+                total_success = False
+                continue
+        except FileExistsError:
+            # A race or restricted path can make exists/isdir checks lie. Treat
+            # the path as an existing merge target and let file writes prove
+            # whether it is actually usable.
+            pass
+        except OSError as e:
+            if getattr(e, "winerror", None) == 183:
+                pass
+            else:
                 print(f"  ❌ Error creating directory: {e}")
                 total_success = False
                 continue
@@ -313,10 +838,8 @@ def sync_workflows(project_root, target_selection=None, force_mode=False, dry_ru
             
         if orphaned_files:
             print(f"  ⚠️  Found {len(orphaned_files)} orphaned files (in target only):")
-            # Only suggest deletion command, don't auto-delete
-            # print("  To remove orphans, run manually:")
-            # for orphan in sorted(orphaned_files):
-            #     print(f"  Remove-Item '{os.path.join(target_dir, orphan)}'")
+            for orphan in orphaned_files:
+                print(f"     - {orphan}")
         else:
             print("  ✅ No orphaned files found.")
 
@@ -328,18 +851,75 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--antigravity", action="store_true", help="Sync only to Antigravity global workflows")
     group.add_argument("--copilot", action="store_true", help="Sync only to VS Code Copilot workflows")
+    group.add_argument("--claude-code", action="store_true", help="Sync all workflows into Claude Code skills")
     parser.add_argument("--force", action="store_true", help="Force sync ignoring validation errors")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without writing files")
-    
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="Read-only check that managed Claude Code workflow targets match their recorded source hash.",
+    )
+    parser.add_argument(
+        "--adopt-claude-code",
+        action="store_true",
+        help="Back up and replace an unmarked Claude Code skill with a managed export.",
+    )
+    parser.add_argument(
+        "--claude-code-scope",
+        choices=["project", "user", "both"],
+        default="project",
+        help=(
+            "Which Claude Code target(s) to write for --claude-code. "
+            "Default 'project' (<repo>/.claude/skills) per the portable-first "
+            "decision: BALAI content is project-local only. 'user' / 'both' "
+            "publish into ~/.claude/skills, a tier reserved for personal "
+            "cross-project skills — avoid for BALAI content."
+        ),
+    )
+
     args = parser.parse_args()
-    
+
+    try:
+        if sys.stdout.encoding != 'utf-8':
+            sys.stdout.reconfigure(encoding='utf-8')
+    except AttributeError:
+        pass
+
     target_arg = None
     if args.antigravity:
         target_arg = "antigravity"
     elif args.copilot:
         target_arg = "copilot"
-        
-    success = sync_workflows(args.project_root, target_arg, args.force, args.dry_run)
+    elif args.claude_code:
+        target_arg = "claude-code"
+
+    if args.adopt_claude_code and target_arg != "claude-code":
+        parser.error("--adopt-claude-code requires --claude-code")
+
+    if args.verify:
+        if target_arg == "claude-code":
+            success = True
+            for label, target_root in claude_code_target_roots(args.project_root, args.claude_code_scope):
+                success = verify_managed_targets(
+                    args.project_root,
+                    target_root,
+                    CLAUDE_CODE_WORKFLOW_SYNC_MARKER,
+                    f"Claude Code workflow sync [{label}]",
+                ) and success
+        else:
+            parser.error("--verify requires --claude-code")
+        sys.exit(0 if success else 1)
+
+    success = sync_workflows(
+        args.project_root,
+        target_arg,
+        args.force,
+        args.dry_run,
+        False,
+        False,
+        args.adopt_claude_code,
+        args.claude_code_scope,
+    )
     
     print("\n" + "=" * 60)
     if success:
