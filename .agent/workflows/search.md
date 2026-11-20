@@ -1,3 +1,7 @@
+---
+description: Deep web research with citations
+---
+
 # /search — Deep web research with citations
 
 ---

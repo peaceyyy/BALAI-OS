@@ -1,3 +1,7 @@
+---
+description: Metric-driven loop that iterates on code until a validation command passes
+---
+
 // turbo-all
 # /grind — Autonomous Error Resolution Loop
 

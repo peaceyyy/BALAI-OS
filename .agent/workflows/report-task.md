@@ -1,3 +1,7 @@
+---
+description: Create integration-ready task handoff report
+---
+
 # /report-task — Generate Task Completion Report
 
 ---
@@ -6,6 +10,8 @@
 
 > **Purpose**: Facilitate seamless integration between parallel agents/phases.
 > **Scope**: Completed sub-tasks, modules, or features.
+
+**Project Workflows output convention**: Save generated task reports under root `docs/`, preferably near the phase or sub-phase they describe. Do not write project-facing reports into `.agent/` or `.codex/`.
 
 ## When to Use
 
@@ -24,7 +30,7 @@
 
 ### Step 2: Structure Report
 
-**Generate**: `TASK_{ID}_COMPLETION_REPORT.md`
+**Generate**: `docs/phases/[phase]/sub-phases/[id]/TASK_{ID}_COMPLETION_REPORT.md` when phase context exists, otherwise `docs/reports/TASK_{ID}_COMPLETION_REPORT.md`.
 
 ### Step 3: Required Sections
 
@@ -77,3 +83,17 @@ Implemented User SQLAlchemy model with password hashing.
 
 Ready for API endpoint implementation (Task 2.2).
 ```
+
+## Related
+
+- `/handoff` - Use when the next agent needs conversational continuation context.
+- `/session-log` - Use when preserving chronological session history.
+
+**Consuming side**: When Claude Code receives one of these reports to
+implement, it treats **Integration Interface** and **Validation Checklist**
+as the implementation spec. Per its own gating policy
+(`.agent/adapters/claude-code.md` → "Team Role: Frontend/Integration
+Verifier"), it asks before running its `frontend-verifier` subagent against
+that Integration Interface — validating someone else's backend work is the
+same "ask first" boundary as the Human Review Workflow (§7), not something
+to auto-run silently.

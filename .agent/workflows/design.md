@@ -1,3 +1,7 @@
+---
+description: Activates Sparks Persona for UI/UX tasks
+---
+
 # /design — UI/UX Design and Prototyping
 
 ---

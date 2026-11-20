@@ -1,3 +1,7 @@
+---
+description: comprehensive review of specs, plans, and roadmaps
+---
+
 # /review-plan — Concept, Specification, and Roadmap Review
 
 ---
@@ -6,6 +10,8 @@
 
 > **Purpose**: "Measure Twice, Cut Once". Validate ideas BEFORE code is written.
 > **Modes**: Concept (Strategy), Spec (Technical), Roadmap (Execution)
+
+**Project Workflows output convention**: Review project-facing planning artifacts from root `docs/`. Generated specs, roadmaps, phase plans, references, faces, and review notes should not live under `.agent/` or `.codex/`.
 
 ## When to Use
 
@@ -26,13 +32,13 @@
 
 **Spec Review**:
 
-- **Input**: `.balai/changes/.../plan.md`
+- **Input**: `docs/phases/.../plan.md` or `docs/phases/.../sub-phases/.../plan.md`
 - **Check**: Completeness, Edge Cases, Test Strategy.
 - **Action**: "Are all requirements covered?"
 
 **Roadmap Review**:
 
-- **Input**: `.balai/roadmap.md`
+- **Input**: `docs/roadmap/roadmap.md`
 - **Check**: Dependency logic, Phase sizing, Parallelism.
 - **Action**: "Is the execution path optimal?"
 

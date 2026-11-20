@@ -1,3 +1,7 @@
+---
+description: 3-Strike Rule powered debugging
+---
+
 # /debug-error — Systematic bug fixing loop
 
 ---
@@ -6,6 +10,8 @@
 
 > **Skill**: [code-analysis](../skills/core-engineering/code-analysis/SKILL.md) (Investigator Mode)
 > **Goal**: Fix the bug using systematic hypothesis testing.
+
+**Project Workflows output convention**: Save generated bug knowledge and debug records under root `docs/knowledge/`. Do not create project-facing debug artifacts inside `.agent/` or `.codex/`; those folders are template/instruction infrastructure.
 
 ## When to Use
 
@@ -63,15 +69,15 @@ Based on evidence, propose:
 
 **If fix SUCCEEDED:**
 1. Identify what category of bug this was (e.g., `null-safety`, `async-race`, `schema-mismatch`).
-2. Check if `.agent/knowledge/[bug-class]/` exists. If not, create the folder.
-3. Append a `known-fix-[YYYY-MM-DD].md` entry with:
+2. Check if `docs/knowledge/[bug-class]/` exists. If not, create the folder.
+3. Append a `docs/knowledge/[bug-class]/known-fix-[YYYY-MM-DD].md` entry with:
    - **Trigger**: What caused the bug
    - **Symptom**: How it manifested
    - **Root Cause**: The actual source
    - **Fix Pattern**: The generalizable solution
 
 **If 3 strikes FAILED:**
-1. Create `.agent/knowledge/[bug-class]/open-bug-[YYYY-MM-DD].md` with:
+1. Create `docs/knowledge/[bug-class]/open-bug-[YYYY-MM-DD].md` with:
    - **Symptom**: Exact error
    - **Attempted Fixes**: All 3 approaches tried
    - **Status**: `UNRESOLVED — awaiting human judgment`

@@ -66,11 +66,32 @@ This copies the entire `.agent/` directory — Personas, Skills, Guidelines, Wor
 | -------------- | ---------------------------------------------------------------- |
 | `/plan`        | Activates Kairou to blueprint the project specification          |
 | `/roadmap`     | Breaks the spec into conversation-sized implementation phases    |
+| `/to-slices`   | Converts phase chunks into demoable vertical implementation slices |
+| `/grill-plan`  | Stress-tests a plan one decision question at a time              |
+| `/grill-docs`  | Checks plan language against docs, glossary, and code reality    |
 | `/vibe`        | Activates Sparks for fast, iterative UI development              |
+| `/prototype`   | Builds a disposable prototype to answer one design or logic question |
+| `/impeccable-teach` | Creates root `PRODUCT.md` as product/design strategy context |
+| `/impeccable-document` | Creates or updates root `DESIGN.md` as visual system truth |
+| `/impeccable-shape` | Produces a design brief through discovery before code |
+| `/impeccable-craft` | Runs discovery, build, and visual iteration for new UI features |
+| `/impeccable-impeccable` | General Impeccable design partner for broad UI requests |
+| `/impeccable-extract` | Extracts repeated UI tokens/components into the design system |
+| `/impeccable-live` | Iterates on one real UI element in browser context |
+| `/impeccable-colorize` | Refines color tokens, semantic roles, and contrast hierarchy |
+| `/impeccable-polish` | Runs the final UI quality pass before shipping |
+| `/impeccable-typeset` | Refines typography choices, scale, hierarchy, and readability |
+| `/impeccable-layout` | Refines spacing, visual rhythm, density, and responsive structure |
+| `/impeccable-critique` | Reviews finished UI with heuristics, personas, and AI-slop detection |
+| `/caveman`     | Switches to terse, low-token communication mode                  |
+| `/homerify`    | Adapts academic or formal writing into Home's grounded voice     |
 | `/learn`       | Activates Arc for concept-first, analogy-driven teaching         |
 | `/debug-error` | Activates the 3-Strike forensic debugging protocol               |
 | `/onboard`     | Primes a fresh session with full project context                 |
 | `/ingest`      | Fetches and stores external documentation for a given tech stack |
+| `/research-loop` | Iterates on workflows or skills using benchmarks and sandbox candidates |
+| `/handoff`     | Creates a compact continuation packet for the next agent/session |
+| `/capture-decision` | Records durable project conventions for future agents |
 | `/commit`      | Generates conventional commit messages from staged changes       |
 | `/validate`    | Audits the current code against the BALAI OS Constitution        |
 
@@ -96,12 +117,14 @@ BALAI OS is designed to bridge complex concepts to your personal intuition. To c
 │   ├── CONSTITUTION.md          # Universal engineering standards (the law)
 │   ├── scripts/                 # Checklist, session management automation
 │   └── *.md                     # Primary and secondary persona files
+├── adapters/                    # Runtime-specific mappings for Antigravity, Codex, etc.
 ├── protocols/
 │   ├── guidelines/              # 20 cognitive protocols (01-20, priority-ordered)
 │   │   └── guideline_index.md  # Central routing index (START HERE)
 │   └── references/
 │       ├── llms.txt             # Master reference index for all agents
 │       ├── learning_profile.md  # Personalized Arc (Mentor) learning map
+│       ├── writing_profile.md   # Personalized voice & grounding reference (gitignored)
 │       └── code-documentation/  # Ingested tech-specific docs (via /ingest)
 ├── skills/
 │   ├── skill_index_kairou.md    # Architect's toolbelt
@@ -116,6 +139,7 @@ BALAI OS is designed to bridge complex concepts to your personal intuition. To c
 │   └── specialized-domains/
 ├── workflows/                   # Slash command implementations
 ├── templates/                   # Specification and dependency templates
+├── decisions/                   # Small project-specific decision records
 └── global_instructions.md       # Top-level system instructions
 
 scripts/                         # Project-level sync and automation scripts

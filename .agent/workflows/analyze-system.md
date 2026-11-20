@@ -1,3 +1,7 @@
+---
+description: Unified analysis tool (Inspector + Investigator + Ruthless Reviewer)
+---
+
 # /analyze-system — Architecture tracing and deep debugging
 
 ---
@@ -6,7 +10,9 @@
 
 > **Purpose**: Read-only deep dive into codebase to understand structure, flow, or bugs.
 > **Skill**: [code-analysis](../skills/core-engineering/code-analysis/SKILL.md)
-> **Output**: `ARCHITECTURE.md` updates or Incident Reports.
+> **Output**: `docs/ARCHITECTURE.md` updates or reports under `docs/reports/`.
+
+**Project Workflows output convention**: Generated architecture maps, incident reports, and security audit reports belong under root `docs/`, not `.agent/` or `.codex/`.
 
 ## Modes
 
@@ -19,13 +25,13 @@
 ### 🕵️ Investigator Mode (Debugging)
 
 - **Goal**: Find root causes of complex bugs (Race conditions, Logic errors).
-- **Output**: Incident Report with evidence.
+- **Output**: Incident Report with evidence under `docs/reports/incidents/`.
 - **Trigger**: "Debug this error", "Why is it crashing?"
 
 ### 😈 Ruthless Mode (Security)
 
 - **Goal**: Security audit (Secrets, Vulnerabilities).
-- **Output**: Security Audit Report.
+- **Output**: Security Audit Report under `docs/reports/security-audits/`.
 - **Trigger**: "Is this safe?", "Check for secrets"
 
 ---
@@ -44,7 +50,7 @@
 
 1.  **Trace Code Flow**: Follow imports, function calls, async chains.
 2.  **Map Dependencies**: Identify service/module relationships.
-3.  **Document**: Create grep-friendly descriptions for `ARCHITECTURE.md`.
+3.  **Document**: Create grep-friendly descriptions for `docs/ARCHITECTURE.md`.
 
 **Investigator Mode**:
 

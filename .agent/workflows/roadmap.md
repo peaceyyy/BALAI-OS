@@ -1,3 +1,7 @@
+---
+description: Break projects into conversation-sized phases
+---
+
 # /roadmap — Break projects into conversation-sized phases
 
 ---
@@ -11,7 +15,9 @@
 
 Reads `docs/project_specification.md` and breaks it into implementation phases. Each phase becomes a clear conversation boundary with defined scope, exit criteria, and learning goals.
 
-**Output**: Creates `[ROOT-PROJECT-FOLDER]/plans/[phase-name].md` files (one per phase) with detailed implementation instructions.
+**Output**: Creates root `docs/roadmap/` phase files and `docs/roadmap/roadmap.md` as the master tracking document.
+
+**Project Workflows output convention**: Do not create generated roadmap, phase, face, reference, or planning artifacts inside `.agent/` or `.codex/`. Those folders are template/instruction infrastructure. Generated project-facing artifacts belong under root `docs/`.
 
 ---
 
@@ -101,7 +107,7 @@ Phase 5: Deployment (Docker, production config)
 
 ### Step 4: Create Phase Files
 
-**For each phase**, create `.agents/plans/[phase-name].md` with this structure:
+**For each phase**, create `docs/roadmap/[phase-name].md` with this structure. If the phase later needs detailed sub-phases or dependencies, place those under `docs/phases/[phase-name]/`.
 
 ```markdown
 # Phase [N]: [Phase Name]
@@ -143,7 +149,7 @@ As a [role], I want [goal], so that [benefit]
 | Document | Sections | Why Read |
 |----------|----------|----------|
 | `docs/project_specification.md` | [API Spec, Data Models] | Full technical requirements |
-| `.agent/protocols/references/code-documentation/[tech].md` | [All] | Tech-specific patterns and anti-patterns |
+| `docs/references/code-documentation/[tech].md` | [All] | Project-local tech-specific patterns and anti-patterns |
 
 **Key Patterns to Follow**:
 
@@ -248,7 +254,7 @@ When all exit criteria are met:
 
 ### Step 5: Create Roadmap Overview
 
-Create `.agents/roadmap.md` as the master tracking document:
+Create `docs/roadmap/roadmap.md` as the master tracking document:
 
 ```markdown
 # Project Roadmap: [Project Name]
@@ -271,7 +277,7 @@ Each phase represents a **conversation boundary**:
 5. Run `/prime` to load fresh context
 6. Move to next phase file
 
-**Phase files are in**: `.agents/plans/[phase-name].md`
+**Phase files are in**: `docs/roadmap/[phase-name].md`
 
 ---
 
@@ -288,7 +294,7 @@ Each phase represents a **conversation boundary**:
 ## Phase 1: [Name]
 
 **Goal**: [One sentence]
-**File**: `.agents/plans/[phase-1-name].md`
+**File**: `docs/roadmap/[phase-1-name].md`
 **Must Complete Before**: Phase 2, Phase 3
 
 **Quick Scope**:
@@ -353,10 +359,10 @@ By completing this roadmap, you will learn:
 
 The `/roadmap` command creates:
 
-1. **`.agents/roadmap.md`** — Master overview (one file)
-2. **`.agents/plans/phase-1-[name].md`** — Detailed phase 1 plan
-3. **`.agents/plans/phase-2-[name].md`** — Detailed phase 2 plan
-4. **`.agents/plans/phase-N-[name].md`** — One file per phase
+1. **`docs/roadmap/roadmap.md`** - Master overview (one file)
+2. **`docs/roadmap/phase-1-[name].md`** - Detailed phase 1 plan
+3. **`docs/roadmap/phase-2-[name].md`** - Detailed phase 2 plan
+4. **`docs/roadmap/phase-N-[name].md`** - One file per phase
 
 ---
 
@@ -371,7 +377,7 @@ User: /plan
 → Creates docs/project_specification.md (WHAT to build)
 ↓
 User: /roadmap
-→ Creates .agents/roadmap.md + .agents/plans/*.md (HOW to phase it)
+→ Creates docs/roadmap/roadmap.md + docs/roadmap/phase-*.md (HOW to phase it)
 ↓
 User: /prime
 → Loads context for Phase 1

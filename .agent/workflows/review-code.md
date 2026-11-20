@@ -1,3 +1,7 @@
+---
+description: Strict code quality reporting without modification
+---
+
 # /review-code — Code quality and constitution audit
 
 ---

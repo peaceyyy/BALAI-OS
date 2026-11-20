@@ -1,3 +1,7 @@
+---
+description: Brownfield Collaboration Mode
+---
+
 # /brownfield — Brownfield Collaboration Mode
 
 **Persona**: The Chameleon  

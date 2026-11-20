@@ -1,3 +1,7 @@
+---
+description: Personalized teaching mode
+---
+
 # /learn — Personalized teaching mode
 
 ---

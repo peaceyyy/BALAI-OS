@@ -1,3 +1,7 @@
+---
+description: Standardized session log creation based on templates
+---
+
 # /session-log — Session persistence and tracking
 
 ---
@@ -7,6 +11,8 @@
 > **Purpose**: Maintain consistency in session logs for coherence and tracing.
 > **Integrates**: `.agent/templates/session_log_template.md`
 
+**Project Workflows output convention**: Generated session logs belong under root `docs/`, not `.agent/` or `.codex/`.
+
 ## Workflow
 
 ### Step 1: Initialize Log
@@ -15,7 +21,7 @@
 
 ```bash
 # Example for a session on 2026-03-08
-cmd /c copy ".agent\templates\session_log_template.md" "logs\sessions\2026-03-08-session-01.md" & REM \
+cmd /c copy ".agent\templates\session_log_template.md" "docs\session-logs\2026-03-08-session-01.md" & REM \
 ```
 
 ### Step 2: Fill Metadata
@@ -38,3 +44,4 @@ cmd /c copy ".agent\templates\session_log_template.md" "logs\sessions\2026-03-08
 
 - `/onboard` - Usually precedes the first session log.
 - `/report-task` - Complements logs with task-specific reports.
+- `/handoff` - Use for compact next-agent continuation context.

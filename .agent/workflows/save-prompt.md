@@ -1,3 +1,7 @@
+---
+description: Generalize the current discussion into a reusable prompt and save it as a file
+---
+
 # /save-prompt - Generalize current discussion into a reusable prompt
 
 ---

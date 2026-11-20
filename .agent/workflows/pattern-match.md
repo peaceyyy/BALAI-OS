@@ -1,3 +1,7 @@
+---
+description: Analyze external patterns for internal integration
+---
+
 # /pattern-match — External pattern extraction
 
 ---
@@ -6,6 +10,8 @@
 
 > **Purpose**: "Steal" good ideas. External Analysis -> Internal Pattern.
 > **Output**: Reusable template/snippet, or design pattern docs.
+
+**Project Workflows output convention**: Store extracted project-facing patterns, snippets, references, and templates under root `docs/`. Do not write generated pattern artifacts into `.agent/` or `.codex/`.
 
 ## When to Use
 
@@ -31,7 +37,7 @@
 
 - **Standardize**: Create a generic template/snippet.
 - **Document**: Describe usage, pros/cons, and context.
-- **Store**: Add to `.agent/knowledge/patterns/` or create a new template.
+- **Store**: Add to `docs/knowledge/patterns/` or create a new template under `docs/templates/`.
 
 ### Step 4: Apply Pattern (Optional)
 

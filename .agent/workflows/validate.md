@@ -1,3 +1,7 @@
+---
+description: Implementation verification against spec and roadmap
+---
+
 # /validate — Implementation verification
 
 ---
@@ -6,6 +10,8 @@
 
 > **Purpose**: "Definition of Done". Verify implementation meets spec, tests pass, and constitution is followed.
 > **Output**: Validation Report (Pass/Fail).
+
+**Project Workflows output convention**: Generated validation lessons, success patterns, and failure notes belong under root `docs/knowledge/`. Do not append project-specific learnings into `.agent/skills/` or `.codex/`.
 
 ## When to Use
 
@@ -81,11 +87,11 @@
 
 **If validation PASSED:**
 1. Identify what technique or pattern made this implementation clean (e.g., `service-layer-separation`, `optimistic-locking`, `schema-first design`).
-2. Check if a relevant SKILL.md exists in `.agent/skills/` for this domain.
-3. Append a `## Proven Pattern: [YYYY-MM-DD]` section to the SKILL.md with:
+2. Check if a relevant docs knowledge file exists for this domain under `docs/knowledge/proven-patterns/`.
+3. Append a `## Proven Pattern: [YYYY-MM-DD]` section to `docs/knowledge/proven-patterns/[domain].md` with:
    - **Context**: What kind of task this was
    - **Approach**: The pattern that worked
    - **Why it passed**: What made it spec-compliant and constitution-compliant
 
 **If validation FAILED:**
-- Instead of a success pattern, document the failure mode in `.agent/knowledge/` as a guard against repeating it.
+- Instead of a success pattern, document the failure mode in `docs/knowledge/failure-modes/` as a guard against repeating it.

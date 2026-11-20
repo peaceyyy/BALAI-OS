@@ -1,3 +1,7 @@
+---
+description: Zero-Point Codex strategic analysis and workspace priming
+---
+
 # /onboard — Project context loading
 
 ---
@@ -6,6 +10,8 @@
 
 > **Purpose**: Load critical context, verify dependencies, and prepare workspace.
 > **Steps**: Context Load → Dependency Check → Workspace Prime.
+
+**Project Workflows output convention**: Treat root `docs/` as the canonical location for project-facing specs, roadmaps, phases, references, faces, and generated artifacts. Use `.agent/` only as the template/instruction library.
 
 ## When to Use
 
@@ -21,8 +27,9 @@
 
 - `.agent/personas/CONSTITUTION.md` (Constitutional Law).
 - `docs/project_specification.md` (The "Why").
-- `.docs/roadmap.md` (The "What").
-- `.agent/protocols/references/llms.txt` (External Knowledge Index).
+- `docs/roadmap/roadmap.md` (The "What").
+- `docs/references/llms.txt` (Project-local external knowledge index, if present).
+- `.agent/protocols/references/llms.txt` (Template-level external knowledge index, if needed).
 
 ### Step 2: Check Dependencies
 

@@ -1,3 +1,7 @@
+---
+description: Vibe engineering - build fast, iterate, ship
+---
+
 # /vibe — Quick aesthetic check and design iteration
 
 ---
@@ -31,8 +35,8 @@
 
 ### Step 3: Verify Against Standards
 
-- **Load**: `anti-vibe-coding-checklist.md`.
-- **Check**: No generic blue, inconsistent fonts, or bad contrast.
+- **Load**: [anti-vibe-coding-checklist.md](../skills/ui-ux-design/vibe-check/anti-vibe-coding-checklist.md).
+- **Check**: Values trace to tokens, spacing on one scale, contrast >= 4.5:1, and no more than 2 co-occurring template-clone indicators (§2.5).
 
 ### Step 4: Ship (Deploy to Cloud Run)
 

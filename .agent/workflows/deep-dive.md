@@ -1,3 +1,7 @@
+---
+description: Ultra-deep multi-source research for complex problems
+---
+
 # /deep-dive — Exhaustive research mode
 
 ---
@@ -5,7 +9,9 @@
 ## description: Ultra-deep multi-source research for complex problems
 
 > **Purpose**: Gather comprehensive understanding from Web, Docs, and Codebase.
-> **Output**: Synthesis Report (`.balai/research/...`) or `llms.txt` update.
+> **Output**: Synthesis Report (`docs/research/...`) or `docs/references/llms.txt` update.
+
+**Project Workflows output convention**: Save generated research and reference artifacts under root `docs/`. Do not create project-facing research, faces, references, or planning outputs inside `.agent/` or `.codex/`; those folders are template/instruction infrastructure.
 
 ## When to Use
 
@@ -36,7 +42,7 @@
 
 ### Step 4: Generate Output
 
-**Option A: Research Report** (`.balai/research/topic.md`)
+**Option A: Research Report** (`docs/research/topic.md`)
 
 ```markdown
 # Research: [Topic]
@@ -55,7 +61,7 @@
 Implement Solution A because [Reason].
 ```
 
-**Option B: Knowledge Update** (`llms.txt`)
+**Option B: Knowledge Update** (`docs/references/llms.txt`)
 
 - Append consolidated knowledge to `llms.txt` for future context.
 

@@ -1,3 +1,7 @@
+---
+description: Decompose monolithic files into modular components
+---
+
 # /atomize — Decompose monolithic files into modular components
 
 ---

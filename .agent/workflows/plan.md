@@ -1,3 +1,7 @@
+---
+description: Kairou planning mode
+---
+
 # /plan — Kairou planning mode
 
 ---
@@ -6,6 +10,8 @@
 
 > **Role**: Technical Scaffolder
 > **Philosophy**: Measure twice, cut once.
+
+**Project Workflows output convention**: Root `docs/` is the destination for project-facing specs, roadmaps, phase plans, references, faces, and generated planning artifacts. `.agent/` and `.codex/` are template/instruction infrastructure and should not receive generated project outputs.
 
 ## Step 0: Load Knowledge Sources
 
@@ -16,7 +22,8 @@ echo "📚 Loading knowledge sources for /plan:"
 echo "  - .agent/personas/CONSTITUTION.md"
 echo "  - .agent/personas/all-around-architect_Kairou.md"
 echo "  - .agent/personas/kairou_scaffolding.md"
-echo "  - .agent/protocols/references/llms.txt"
+echo "  - docs/references/llms.txt (if present)"
+echo "  - .agent/protocols/references/llms.txt (fallback/template reference)"
 echo "  - .agent/protocols/guidelines/01-token-hygiene.md"
 echo "  - .agent/protocols/guidelines/02-hybrid-token-conservation.md"
 ```
@@ -38,7 +45,7 @@ Verify files exist. If missing, log warning and proceed with degraded functional
 ## 3. Context Scan
 
 - [ ] Read `docs/project_protocol.md` (if exists).
-- [ ] Read `.agent/protocols/references/code-documentation/` for ingested tech stack patterns and APIs. (NEVER GUESS—read actual docs).
+- [ ] Read `docs/references/code-documentation/` for project-local ingested tech stack patterns and APIs. Fall back to `.agent/protocols/references/code-documentation/` only for template-level references. (NEVER GUESS-read actual docs).
 - [ ] Ask: "I'm ready to blueprint. What is the mission?"
 
 ## 4. Enhanced Planning Process
@@ -61,7 +68,7 @@ Verify files exist. If missing, log warning and proceed with degraded functional
 
 ### Implementation Safeguards
 
-- **Context References**: Which `.agent/references/` files to read first
+- **Context References**: Which `docs/references/` or template-level `.agent/protocols/references/` files to read first
 - **Anti-Patterns**: Tech-specific mistakes to avoid
 - **Definition of Done**: Tests, validation criteria, deployment readiness
 

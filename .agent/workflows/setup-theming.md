@@ -2,7 +2,7 @@
 description: Implement scalable, accessible multi-theme (Light/Dark) toggles and system preferences handling using CSS variables.
 ---
 
-# / setup-theming 
+# /setup-theming
 
 > **Purpose**: A formal workflow for adding or migrating to dual-theme (Light/Dark) support. It builds scalable and accessible state management without being strictly "Dark First" or "Light First".
 > **Personas Invoked**: **Sparks** (for the UI/UX token mapping) and **Kairou** (for state management architecture).

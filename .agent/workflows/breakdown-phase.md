@@ -1,3 +1,7 @@
+---
+description: Scaffolds a phase into sub-phases with dependencies (Worktrees & Parallelization)
+---
+
 # /breakdown-phase — Scaffolding and Decomposing Phases
 
 ---
@@ -7,6 +11,8 @@
 > **Purpose**: "Plan the Work". Decompose Phase → Sub-Phases → Detailed Tasks.
 > **Output**: `breakdown.yaml` (Execution Plan) + `dependencies.yaml` (Context Control).
 > **Integrates**: Strategic Planning (Scaffold) + Technical Execution (Worktrees).
+
+**Project Workflows output convention**: Generated phase, sub-phase, face, reference, and dependency artifacts belong under root `docs/`. Do not write generated planning outputs to `.agent/` or `.codex/`; those folders are template/instruction infrastructure.
 
 ## Step 0: Load Templates
 
@@ -30,7 +36,7 @@ Use `dependencies_template.yaml` to identify shared files and potential bottlene
 
 ### Step 1: Strategic Scaffolding
 
-**Action**: Load `roadmap.md` and define the Phase Mission.
+**Action**: Load `docs/roadmap/roadmap.md` and the relevant `docs/roadmap/[phase-name].md`, then define the Phase Mission.
 
 **Ask**:
 
@@ -50,7 +56,7 @@ Use `dependencies_template.yaml` to identify shared files and potential bottlene
 
 ### Step 3: Generate Execution Plan
 
-**Create**: `.balai/changes/[feature]/phases/[phase]/breakdown.yaml`
+**Create**: `docs/phases/[phase]/breakdown.yaml`
 
 **Requirement**: Every `dependencies.yaml` MUST conform to the schema defined in `.agent/templates/dependencies_template.yaml`.
 
@@ -124,14 +130,18 @@ _Use ONLY if explicitly requested by the user, or if heavy file overlap is unavo
 
 ## Output Files
 
-1.  `breakdown.yaml`: The master plan.
-2.  `sub-phases/[id]/dependencies.yaml`: Context instructions for sub-agents (conforming to `.agent/templates/dependencies_template.yaml`).
-3.  `sub-phases/[id]/plan.md`: (Optional) Detailed implementation notes.
+1.  `docs/phases/[phase]/breakdown.yaml`: The master plan.
+2.  `docs/phases/[phase]/sub-phases/[id]/dependencies.yaml`: Context instructions for sub-agents (conforming to `.agent/templates/dependencies_template.yaml`).
+3.  `docs/phases/[phase]/sub-phases/[id]/plan.md`: Optional detailed implementation notes.
+
+After sub-phases are defined, use `/to-slices` when a sub-phase needs demoable
+vertical implementation packets before coding.
 
 ---
 
 ## Related
 
 - `/roadmap` - Defines the high-level phases.
+- `/to-slices` - Converts sub-phases into demoable vertical implementation slices.
 - `/prime` - Loads the context for a specific sub-phase.
 - `/report-task` - Generates the handoff report when a sub-phase is done.

@@ -1,3 +1,7 @@
+---
+description: Holistic codebase improvement (perf, DRY, readability)
+---
+
 # /optimize — Performance, Structure, and Readability Improvement
 
 ---

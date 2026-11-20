@@ -1,3 +1,7 @@
+---
+description: Version control management helper
+---
+
 # /git — Version control management helper
 
 ---

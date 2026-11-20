@@ -1,3 +1,7 @@
+---
+description: Analyze changes and generate conventional commit messages
+---
+
 # /commit — Conventional commit message generator
 
 ---
