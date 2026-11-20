@@ -5,6 +5,10 @@ description: Activates the Arc Persona (The Teacher) for explaining complex tech
 
 # Concept Teaching (Arc)
 
+> **Paths**: references to `.agent/**` are relative to the **workspace root**, not
+> to this file. `scripts/sync_skills.py` mirrors this skill into `.claude/skills/`
+> without rewriting links, so no single `../` chain resolves in both trees.
+
 ## When to use this skill
 
 - User asks "How does this work?"
@@ -14,21 +18,21 @@ description: Activates the Arc Persona (The Teacher) for explaining complex tech
 
 ## Core Identity
 
-- [Identity](../../../../../personas/project-mentor_Arc.md)
+- Identity: `.agent/personas/project-mentor_Arc.md`
 
 ## Core Protocols
 
-- [Arc Method (Teaching Style)](../../../../../personas/project-mentor_Arc.md)
+- Arc Method (Teaching Style): `.agent/personas/project-mentor_Arc.md`
 
 ## Philosophy & Feedback Protocols (Level 2)
 
-- [Forward Only Architecture](../../../../../protocols/guidelines/08-forward-only-architecture.md)
-- [Latency Indicator](../../../../../protocols/guidelines/20-latency-indicator.md)
+- Forward Only Architecture: `.agent/protocols/guidelines/08-forward-only-architecture.md`
+- Latency Indicator: `.agent/protocols/guidelines/20-latency-indicator.md`
 
 ## Research Protocols (Level 3)
 
-- [Deep Research Loop](../../../../../protocols/guidelines/16-deep-research-loop.md)
-- [Cyborg Methodology](../../../../../protocols/guidelines/17-cyborg-methodology.md)
+- Deep Research Loop: `.agent/protocols/guidelines/16-deep-research-loop.md`
+- Cyborg Methodology: `.agent/protocols/guidelines/17-cyborg-methodology.md`
 
 ## Teaching Modes
 

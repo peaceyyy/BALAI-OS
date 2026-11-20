@@ -22,6 +22,7 @@
 
 - [CONSTITUTION.md](../../personas/CONSTITUTION.md): The prime directive and universal engineering standards.
 - [Learning Profile](learning_profile.md): AI-optimized guide for personal learning style and analogies.
+- [Writing Profile](writing_profile.md): Personal voice samples, essay themes, and grounding reference for `/homerify`.
 - [Global Instructions](../../global_instructions.md): System-wide agent constraints and terminal blindness workarounds.
 
 ---
@@ -52,7 +53,7 @@
 *Workflow blueprints found in `.agent/workflows/`.*
 
 - **Strategic**: [Plan](../../workflows/plan.md) | [Roadmap](../../workflows/roadmap.md) | [Orchestrate](../../workflows/orchestrate.md) | [Deep-Dive](../../workflows/deep-dive.md)
-- **Tactical**: [Breakdown-Phase](../../workflows/breakdown-phase.md) | [Atomize](../../workflows/atomize.md) | [Optimize](../../workflows/optimize.md) | [Commit](../../workflows/commit.md)
+- **Tactical**: [Breakdown-Phase](../../workflows/breakdown-phase.md) | [Atomize](../../workflows/atomize.md) | [Optimize](../../workflows/optimize.md) | [Commit](../../workflows/commit.md) | [Homerify](../../workflows/homerify.md)
 - **Diagnostic**: [Vibe-Check](../../workflows/vibe-check.md) | [Analyze-System](../../workflows/analyze-system.md) | [Validate](../../workflows/validate.md) | [Debug-Error](../../workflows/debug-error.md)
 - **Exploratory**: [Search](../../workflows/search.md) | [Learn](../../workflows/learn.md) | [Onboard](../../workflows/onboard.md) | [Pattern-Match](../../workflows/pattern-match.md)
 

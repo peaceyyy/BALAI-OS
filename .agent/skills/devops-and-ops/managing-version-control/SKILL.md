@@ -5,6 +5,10 @@ description: Enforces atomic commits, safe branching, and clean git history. Use
 
 # Version Control Manager
 
+> **Paths**: references to `.agent/**` are relative to the **workspace root**, not
+> to this file. `scripts/sync_skills.py` mirrors this skill into `.claude/skills/`
+> without rewriting links, so no single `../` chain resolves in both trees.
+
 ## When to use this skill
 
 - User says "push this", "commit", or "save my work"
@@ -13,10 +17,12 @@ description: Enforces atomic commits, safe branching, and clean git history. Use
 
 ## Core Protocols
 
-<!-- TODO: Create missing protocol files -->
-<!-- - [Micro-Commit Protocol](../../../../../protocols/guidelines/44-micro-commit-protocol.md) (Atomic standards) -->
-<!-- - [Scrambled Eggs Strategy](../../../../../protocols/guidelines/42-scrambled-eggs-strategy.md) (Squashing WIPs) -->
-<!-- - [Git Worktree Parallelism](../../../../../protocols/guidelines/100-git-worktree-parallelism.md) (Context isolation) -->
+<!-- TODO: These three guideline files do not exist yet. Verified missing from
+     `.agent/protocols/guidelines/`, which currently holds 01-21 plus the index.
+     Numbering (44, 42, 100) also does not fit the existing 01-21 scheme. -->
+<!-- - Micro-Commit Protocol: `.agent/protocols/guidelines/44-micro-commit-protocol.md` (Atomic standards) -->
+<!-- - Scrambled Eggs Strategy: `.agent/protocols/guidelines/42-scrambled-eggs-strategy.md` (Squashing WIPs) -->
+<!-- - Git Worktree Parallelism: `.agent/protocols/guidelines/100-git-worktree-parallelism.md` (Context isolation) -->
 
 ## Workflow
 

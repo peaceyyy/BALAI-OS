@@ -5,6 +5,10 @@ description: Analyzes problems using deep logic, first principles, and graph of 
 
 # Deep Reasoning (The Philosopher)
 
+> **Paths**: references to `.agent/**` are relative to the **workspace root**, not
+> to this file. `scripts/sync_skills.py` mirrors this skill into `.claude/skills/`
+> without rewriting links, so no single `../` chain resolves in both trees.
+
 ## When to use this skill
 
 - User asks "Why is this happening?" for a complex bug.
@@ -14,11 +18,11 @@ description: Analyzes problems using deep logic, first principles, and graph of 
 
 ## Core Protocols
 
-- [First Principles Deconstruction](../../../../../protocols/guidelines/11-first-principles-deconstruction.md)
-- [Graph of Thoughts](../../../../../protocols/guidelines/13-graph-of-thoughts.md)
-- [Claim Atomization](../../../../../protocols/guidelines/10-claim-atomization-audit.md)
-- [Premise Audit](../../../../../protocols/guidelines/09-premise-audit.md)
-- [Synthetic Parallel Reasoning](../../../../../protocols/guidelines/14-synthetic-parallel-reasoning.md) (Tier 3)
+- First Principles Deconstruction: `.agent/protocols/guidelines/11-first-principles-deconstruction.md`
+- Graph of Thoughts: `.agent/protocols/guidelines/13-graph-of-thoughts.md`
+- Claim Atomization: `.agent/protocols/guidelines/10-claim-atomization-audit.md`
+- Premise Audit: `.agent/protocols/guidelines/09-premise-audit.md`
+- Synthetic Parallel Reasoning: `.agent/protocols/guidelines/14-synthetic-parallel-reasoning.md` (Tier 3)
 
 ## Workflow
 
@@ -29,7 +33,11 @@ description: Analyzes problems using deep logic, first principles, and graph of 
 - **Steps**:
   1.  **Stop**: Don't guess.
   2.  **Sequential Think**: Start with clear hypothesis, revise with evidence.
-  3.  **Consult Precedents**: Check `.agent/knowledge/case_studies`.
+  3.  **Consult Precedents**: Check `docs/decisions/` and `docs/knowledge/` for this
+      project's prior findings.
+      <!-- Prior-findings home per
+           .agent/decisions/2026-08-20-knowledge-references-canonical-map.md:
+           learned findings in docs/knowledge/, authored refs in docs/references/. -->
 
 ### Tier 2: Deep Deconstruction (/think)
 

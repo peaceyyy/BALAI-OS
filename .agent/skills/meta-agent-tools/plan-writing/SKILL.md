@@ -29,10 +29,10 @@ This skill provides a framework for breaking down work into clear, actionable ta
 - Critical path highlighted
 - **Phase X: Verification is always LAST**
 
-### 4. Dynamic Naming in Project Root
-- Plan files are saved as `{task-slug}.md` in the PROJECT ROOT
-- Name derived from task (e.g., "add auth" → `auth-feature.md`)
-- **NEVER** inside `.claude/`, `docs/`, or temp folders
+### 4. Dynamic Naming Under Root Docs
+- Plan files are saved under root `docs/`, using the closest existing docs folder for the artifact type.
+- Name derived from task (e.g., "add auth" -> `docs/plans/auth-feature.md`, or a phase-specific file under `docs/phases/[phase]/`).
+- **NEVER** place generated project-facing plans inside `.agent/`, `.codex/`, `.claude/`, or temp folders unless the user explicitly asks.
 
 ## Planning Principles (NOT Templates!)
 

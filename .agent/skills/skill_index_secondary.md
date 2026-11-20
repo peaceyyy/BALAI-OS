@@ -24,9 +24,17 @@
 - `specialized-domains/i18n-localization/SKILL.md` — RTL text, Unicode, timezone mechanics.
 - `specialized-domains/geo-fundamentals/SKILL.md` — Mapbox, GeoJSON, spatial queries.
 
+## ✍️ Writing Quality
+
+- `specialized-domains/writing/humanizer/SKILL.md` — Removes AI-writing patterns while preserving meaning, evidence, and the author's voice.
+
 ## 🛠️ Esoteric / Legacy Systems
 
 - `specialized-domains/bash-linux/SKILL.md` — Shell scripting, POSIX standards.
 - `core-engineering/nodejs-best-practices/SKILL.md` — Event loop performance, Streams.
 - `meta-agent-tools/intelligent-routing/SKILL.md` — Semantic routing algorithms.
 - `meta-agent-tools/parallel-agents/SKILL.md` — Designing multi-agent topologies.
+
+## 🗃️ Live Database Change Safety
+
+- `core-engineering/database-change-preflight/SKILL.md` — Establishes live schema state before proposing database-modifying SQL; applies to Supabase and other SQL backends.

@@ -5,6 +5,10 @@ description: Audits code for security vulnerabilities, secret leaks, and sandbox
 
 # Security & Ecology (The Guard)
 
+> **Paths**: references to `.agent/**` are relative to the **workspace root**, not
+> to this file. `scripts/sync_skills.py` mirrors this skill into `.claude/skills/`
+> without rewriting links, so no single `../` chain resolves in both trees.
+
 ## When to use this skill
 
 - User asks "Is this safe?"
@@ -14,9 +18,9 @@ description: Audits code for security vulnerabilities, secret leaks, and sandbox
 
 ## Core Protocols
 
-- [Token Hygiene](../../../../../protocols/guidelines/01-token-hygiene.md) (Secret Management)
-- [Container Sandboxing](../../../../../protocols/guidelines/15-container-sandboxing.md) (Isolation)
-- [Hybrid Token Conservation](../../../../../protocols/guidelines/02-hybrid-token-conservation.md) (Efficiency)
+- Token Hygiene: `.agent/protocols/guidelines/01-token-hygiene.md` (Secret Management)
+- Container Sandboxing: `.agent/protocols/guidelines/15-container-sandboxing.md` (Isolation)
+- Hybrid Token Conservation: `.agent/protocols/guidelines/02-hybrid-token-conservation.md` (Efficiency)
 
 ## Vibe Code Protocols (AI-Assisted)
 
