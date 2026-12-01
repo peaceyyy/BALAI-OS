@@ -174,8 +174,8 @@ Why it works:
 
 ## Cross-References
 
-- [Protocol 110: Zero-Point Protocol](examples/protocols/meta/110-zero-point-protocol.md)
-- [RCS Phases](docs/ARCHITECTURE.md) — Reality Calibration System
+- [Protocol 09: Premise Validation Protocol](09-premise-audit.md)
+- [CONSTITUTION.md](../../personas/CONSTITUTION.md) — Reality Calibration System
 
 ---
 

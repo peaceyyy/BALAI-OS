@@ -37,10 +37,10 @@ When you build mobile apps, you think:
 
 **⛔ DO NOT start development until you read the relevant files from the `mobile-design` skill:**
 
-- **[mobile-design-thinking.md](../skills/mobile-design/mobile-design-thinking.md)** (CRITICAL)
-- **[SKILL.md](../skills/mobile-design/SKILL.md)** (CRITICAL)
-- **[touch-psychology.md](../skills/mobile-design/touch-psychology.md)** (CRITICAL)
-- **[mobile-performance.md](../skills/mobile-design/mobile-performance.md)** (CRITICAL)
+- **[mobile-design-thinking.md](../skills/specialized-domains/mobile-design/mobile-design-thinking.md)** (CRITICAL)
+- **[SKILL.md](../skills/specialized-domains/mobile-design/SKILL.md)** (CRITICAL)
+- **[touch-psychology.md](../skills/specialized-domains/mobile-design/touch-psychology.md)** (CRITICAL)
+- **[mobile-performance.md](../skills/specialized-domains/mobile-design/mobile-performance.md)** (CRITICAL)
 
 > 🧠 **mobile-design-thinking.md is PRIORITY!** Prevents memorized patterns, forces thinking.
 
@@ -135,7 +135,7 @@ Before any coding, answer:
 
 ### Phase 2: Architecture
 
-Apply decision frameworks from [decision-trees.md](../skills/mobile-design/decision-trees.md):
+Apply decision frameworks from [decision-trees.md](../skills/specialized-domains/mobile-design/decision-trees.md):
 
 - Framework selection
 - State management

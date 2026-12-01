@@ -57,7 +57,7 @@ Tag each claim by type:
 | Claim Type | Action |
 |------------|--------|
 | `[external-fact]` | Search for corroborating source. Cite or remove. |
-| `[framework]` | Verify creator and year. Add to [References.md](./docs/GLOSSARY.md). |
+| `[framework]` | Verify creator and year. Add to project references (`docs/references/`). |
 | `[internal-analysis]` | Ensure logic chain is sound. No citation needed. |
 | `[opinion]` | Explicitly mark as opinion. No citation needed. |
 
@@ -87,9 +87,9 @@ Aggregate verification results:
 
 | Protocol | Relationship |
 |----------|--------------|
-| [Law #5: Epistemic Rigor](./docs/ARCHITECTURE.md) | This protocol operationalizes Law #5 |
-| [Protocol 140: Base Rate Audit](../decision/12-base-rate-audit.md) | Verify statistical claims against base rates |
-| [Protocol 75: Synthetic Parallel Reasoning](../decision/14-synthetic-parallel-reasoning.md) | Track B (Adversarial) naturally performs claim verification |
+| [Law #5: Epistemic Rigor](../../personas/CONSTITUTION.md) | This protocol operationalizes Law #5 |
+| [Protocol 12: Base Rate Audit](12-base-rate-audit.md) | Verify statistical claims against base rates |
+| [Protocol 14: Synthetic Parallel Reasoning](14-synthetic-parallel-reasoning.md) | Track B (Adversarial) naturally performs claim verification |
 
 ---
 

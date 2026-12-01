@@ -129,6 +129,6 @@ Use this when writing the Compromise Report:
 
 ## Resources
 
-- [Protocol 17: Cyborg Methodology](../../protocols/guidelines/17-cyborg-methodology.md) — for high-stakes changes, use micro-loop iteration instead of big batches
+- [Protocol 17: Cyborg Methodology](../../../protocols/guidelines/17-cyborg-methodology.md) — for high-stakes changes, use micro-loop iteration instead of big batches
 - [Pupius: Brownfield AI Guide](https://thegeneralpartnership.substack.com/p/a-practical-guide-to-brownfield-ai) — *Tests as system boundaries, docs as context, incrementalism as risk management*
 - [Montesinos: Software Curatorship](https://medium.com/@arturormk/greenfield-is-easy-brownfield-is-where-ai-software-development-gets-real-b2afad4b7f2d) — *Brownfield = accumulated promises, not just old code*

@@ -3,19 +3,19 @@
 **Date**: 2026-08-20
 **Status**: Active
 **Scope**: project, domain, tooling
-**Source**: conversation 2026-08-20 (arose from removing the phantom `.agent/knowledge/` references)
+**Source**: conversation 2026-08-20 (arose from removing the phantom `.agent/knowledge/*` references)
 
 ## Decision
 
 BALAI stores durable written context along **two axes** — *reference vs.
 experience* and *template vs. project* — with one canonical location each. The
-`.agent/knowledge/` tree is **abolished**; it never existed on disk and its
+`.agent/knowledge/*` tree is **abolished**; it never existed on disk and its
 function is covered below.
 
 | | **References** (authored docs: how a lib/repo/domain works) | **Knowledge** (learned/experiential: what worked or failed here) |
 | --- | --- | --- |
 | **Project** (this repo, generated) | `docs/references/` — incl. `code-documentation/`, `domain-glossary/`, `llms.txt` | `docs/knowledge/` — incl. `proven-patterns/`, `anti-patterns/`, `failure-modes/` |
-| **Template** (shipped with BALAI, reusable) | `.agent/protocols/references/` — incl. `code-documentation/` | `.agent/skills/` (patterns are encoded as skills; there is **no** `.agent/knowledge/`) |
+| **Template** (shipped with BALAI, reusable) | `.agent/protocols/references/` — incl. `code-documentation/` | `.agent/skills/` (patterns are encoded as skills; there is **no** `.agent/knowledge/*`) |
 
 **`docs/knowledge/` is the strict, single home for project-specific *learned*
 knowledge going forward.** Authored reference material stays in
@@ -30,7 +30,7 @@ project copies in `docs/references/code-documentation/`, template fallback in
 - Reference (authored: "how this library/repo is meant to be used") and
   experience (learned: "what we proved works/fails here") are genuinely
   different and are consumed at different times; collapsing them loses signal.
-- `.agent/knowledge/` was a template-tier memory path that never existed. A prior
+- `.agent/knowledge/*` was a template-tier memory path that never existed. A prior
   edit already redirected its consumers to `docs/`; this record finishes and
   fixes that so it stops resurfacing as a phantom.
 - Template vs. project must be explicit so an agent knows what is reusable
@@ -51,7 +51,7 @@ project copies in `docs/references/code-documentation/`, template fallback in
 
 ## Do Not Do
 
-- Do not recreate `.agent/knowledge/` or write to it.
+- Do not recreate `.agent/knowledge/*` or write to it.
 - Do not put **learned** lessons/patterns/failure-notes in `.agent/skills/`,
   `docs/references/`, or `.codex/` — they belong in `docs/knowledge/`.
 - Do not put **authored** reference docs (library usage, coding conventions,
@@ -63,4 +63,4 @@ project copies in `docs/references/code-documentation/`, template fallback in
 - A genuine need arises for **template-level learned memory** (reusable across
   projects, not encodable as a skill). If so, define its home explicitly under
   `.agent/protocols/references/` (or a newly named tree) — never by reviving
-  `.agent/knowledge/`.
+  `.agent/knowledge/*`.

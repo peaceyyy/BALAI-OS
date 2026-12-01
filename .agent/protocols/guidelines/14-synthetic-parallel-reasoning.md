@@ -141,12 +141,11 @@ This is NOT sequential handoff — it's **concurrent enrichment**.
 ---
 
 ## References
-- [Protocol 115: First Principles Deconstruction](examples/protocols/decision/11-first-principles-deconstruction.md)
-
-- [Core_Identity.md](docs/ARCHITECTURE.md) — Laws #1-4
-- [Protocol 67](../research/67-cross-pollination.md) — Cross-Domain Isomorphism
-- [Protocol 140](examples/protocols/decision/12-base-rate-audit.md) — Zero-Point Inversion
-- [Protocol 40](../decision/40-frame-vs-structural-problem.md) — Frame vs Structural
+- [Protocol 11: First Principles Deconstruction](11-first-principles-deconstruction.md)
+- [CONSTITUTION.md](../../personas/CONSTITUTION.md) — Core Engineering Laws
+- Protocol 67 — Cross-Domain Isomorphism
+- [Protocol 12: Base Rate Audit](12-base-rate-audit.md) — Zero-Point Inversion
+- [Protocol 09: Premise Audit](09-premise-audit.md) — Frame vs Structural
 
 ---
 

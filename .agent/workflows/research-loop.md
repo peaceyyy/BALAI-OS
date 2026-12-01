@@ -126,7 +126,7 @@ If not approved:
 ```markdown
 ## Research Loop Report
 
-**Target**: `.agent/workflows/example.md`
+**Target**: `.agent/workflows/<workflow-name>.md`
 **Research Source**: [source]
 **Active Adapter**: Codex / Antigravity / Other
 **Iterations**: 3 / 5

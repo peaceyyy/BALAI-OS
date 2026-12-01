@@ -24,5 +24,5 @@ description: Version control management helper
 
 ## Related Protocols
 
-- [Micro-Commit Protocol](../protocols/44-micro-commit-protocol.md)
-- [Git Worktree Parallelism](../protocols/100-git-worktree-parallelism.md)
+- [Version Control Manager Skill](../skills/devops-and-ops/managing-version-control/SKILL.md)
+- [Guideline Index](../protocols/guidelines/guideline_index.md)

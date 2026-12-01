@@ -34,7 +34,7 @@ The `SKILL.md` must start with YAML frontmatter:
 When writing the body of `SKILL.md`:
 
 - **Conciseness**: Assume the agent is smart. Focus only on the unique logic of the skill.
-- **Progressive Disclosure**: Keep `SKILL.md` under 500 lines. Link to secondary files if needed (e.g., `[See ADVANCED.md](ADVANCED.md)`) only one level deep.
+- **Progressive Disclosure**: Keep `SKILL.md` under 500 lines. Link to secondary files if needed (e.g., `[See ADVANCED.md](<ADVANCED>.md)`) only one level deep.
 - **Forward Slashes**: Always use `/` for paths, never `\`.
 - **Degrees of Freedom**:
   - Use **Bullet Points** for high-freedom tasks (heuristics).

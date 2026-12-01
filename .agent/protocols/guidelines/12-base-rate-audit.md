@@ -2,7 +2,7 @@
 
 > **Purpose**: Heuristic for detecting "bullshit" (fabrication, delusion, or omission) by comparing claims against statistical baselines.
 > **Source**: Session 31 (Dec 22, 2025) — Condo Girl Example + 20% Guaranteed Returns
-> **Related**: [Protocol 119: First Principles](../business/119-first-principles-decomposition.md)
+> **Related**: [Protocol 11: First Principles Deconstruction](11-first-principles-deconstruction.md)
 
 ---
 
@@ -82,5 +82,5 @@ Applying this to yourself is **Epistemic Rigor**:
 
 ## Related Protocols
 
-- [Protocol 42: Red-Blue Curve Taxonomy](../strategy/42-red-blue-curve-taxonomy.md)
-- [Protocol 115: First Principles Deconstruction](examples/protocols/decision/11-first-principles-deconstruction.md)
+- Protocol 42: Red-Blue Curve Taxonomy
+- [Protocol 11: First Principles Deconstruction](11-first-principles-deconstruction.md)

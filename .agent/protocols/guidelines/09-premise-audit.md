@@ -142,13 +142,12 @@ Only deliver when 10/10 pass → "Correct Reasoning Chain" ensured ✅
 ---
 
 ## Cross-References
-- [Protocol 112: Form-Substance Gap](../pattern-detection/112-form-substance-gap.md)
-
-- [Protocol 113: Missing Baseline Model](../psychology/113-missing-baseline-model.md)
-- [Protocol 114: Limerent Reality Distortion](../psychology/114-limerent-reality-distortion.md)
-- [Protocol 115: First Principles Deconstruction](examples/protocols/decision/11-first-principles-deconstruction.md)
-- [Protocol 123: Einstein Protocol](../decision/123-einstein-protocol.md)
-- [Protocol 117: Randian Dilemma](../pattern-detection/117-randian-dilemma.md)
+- Protocol 112: Form-Substance Gap
+- Protocol 113: Missing Baseline Model
+- Protocol 114: Limerent Reality Distortion
+- [Protocol 11: First Principles Deconstruction](11-first-principles-deconstruction.md)
+- Protocol 123: Einstein Protocol (55/5 Rule)
+- Protocol 117: Randian Dilemma
 
 ---
 
