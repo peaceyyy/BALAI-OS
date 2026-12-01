@@ -10,32 +10,24 @@ description: Clarify software requests when the user asks to clarify or when a c
 
 > **Purpose**: Clarify before implementation when the user asks for clarification or when a software request cannot be safely executed without resolving a critical product, design, architecture, API, schema, or integration question.
 > **Scope**: Coding, product, design, architecture, planning, and software workflow decisions. Not for general writing or ordinary explanation requests.
-> **Invocation**: Start when the user says `/clarify`, `/interview`, or asks to clarify an implementation request. Also start automatically when a software request has a material ambiguity, contradiction, or unapproved hidden scope that would change the implementation boundary.
+> **Invocation**: Start when the user says `/clarify` or asks to clarify an implementation request. Also start automatically when a software request has a material ambiguity, contradiction, or unapproved hidden scope that would change the implementation boundary. (For upfront architectural/technical decision elicitation using MCQs and open-ended questions, use `/interview` instead).
 
 ## When to Use
 
-- The user explicitly invokes `/clarify` or `/interview`.
-- The user asks to clarify a software, product, design, architecture, planning, or implementation request.
+- The user explicitly invokes `/clarify`.
+- The user asks to clarify an existing software, product, design, architecture, planning, or implementation request.
 - A feature request has a blocking ambiguity that would materially change implementation.
 - A request conflicts with existing specs, architecture, code contracts, API shapes, database schemas, design system rules, or prior decisions.
 - A change appears to require extra components, migrations, API updates, data transformations, or cross-language contract work that the user did not explicitly approve.
 - A frontend/backend boundary is unclear, especially across TypeScript, Python, Flask, API clients, serializers, validators, and database models.
 
-Do not use this workflow merely because the user asks to clarify an explanation, rewrite, or general question. In those cases, answer directly. Do not interrupt an implementation request for minor details that can be safely inferred from established project patterns; use this workflow only when the missing decision would materially change behavior, scope, data, interfaces, or user expectations.
+Do not use this workflow merely because the user asks to clarify an explanation, rewrite, or general question. In those cases, answer directly. For upfront decision interviews during planning, use `/interview`. Do not interrupt an implementation request for minor details that can be safely inferred from established project patterns; use this workflow only when the missing decision would materially change behavior, scope, data, interfaces, or user expectations.
 
 ## Workflow
 
-### Optional In-Depth Specification Interview
+### Specification & Decision Interviews
 
-When the user explicitly requests a detailed specification interview, also load
-`.agent/protocols/references/jmo/interview/guide.md` — Johnathan Mo,
-[23jmo/jmo-skills](https://github.com/23jmo/jmo-skills). It supplies question
-techniques for behavior, constraints, failure cases, and tradeoffs, not a second
-workflow. Keep ordinary blocker resolution small. For visual/UI discovery,
-hand that part to `/impeccable-shape` and reuse its brief instead of interviewing
-twice. `/interview` remains a legacy alias for clarification, not a standalone
-imported skill. In this repository, explicitly requested technical specifications
-belong under `docs/specs/`; do not create `.plans/`.
+For upfront architectural, technical, and contextual decision-making before or during planning, invoke `/interview` (`.agent/workflows/interview.md`), which specializes in MCQ technical decision gates and open-ended context gathering. For visual/UI discovery, hand that part to `/impeccable-shape` and reuse its brief instead of interviewing twice. Keep ordinary blocker resolution in `/clarify` small and focused on unblocking the active implementation. In this repository, explicitly requested technical specifications belong under `docs/specs/`; do not create `.plans/`.
 
 ### Step 1: Freeze Implementation
 
