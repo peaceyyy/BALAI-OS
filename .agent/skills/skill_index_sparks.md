@@ -19,6 +19,11 @@ _Aesthetics, motion, accessibility, and user psychology._
 - `ui-ux-design/brand-identity/SKILL.md` — Defining and sticking to a consistent aesthetic logic.
 - `ui-ux-design/responsive-design/SKILL.md` — Ensuring perfect cross-device layouts.
 - `ui-ux-design/photograph/SKILL.md` — Automated UI photoshoot, mobile viewport framing, and screen traversal for portfolio mockups; `/photograph` command.
+- `ui-ux-design/open-slide/create-slide/SKILL.md` — Draft new 1920×1080 React presentation decks in open-slide workspaces; `/create-slide` and `/open-slide` commands.
+- `ui-ux-design/open-slide/slide-authoring/SKILL.md` — Technical contract for open-slide pages, vertical budget math, `DesignSystem` tokens, speaker `notes`, `<Steps>`, `SlideTransition`, and `MorphElement`.
+- `ui-ux-design/open-slide/apply-comments/SKILL.md` — Decode and apply `@slide-comment` inspector annotations in reverse line order; `/apply-comments` command.
+- `ui-ux-design/open-slide/create-theme/SKILL.md` — Create or extract paired `themes/<id>.md` and `themes/<id>.demo.tsx` theme bundles; `/create-theme` command.
+- `ui-ux-design/open-slide/current-slide/SKILL.md` — Resolve deictic references ("this page", "this element") via `node_modules/.open-slide/current.json`.
 
 ## ⚙️ Front-End Web Tech
 

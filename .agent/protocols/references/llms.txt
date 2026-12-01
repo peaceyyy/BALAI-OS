@@ -53,7 +53,7 @@
 *Workflow blueprints found in `.agent/workflows/`.*
 
 - **Strategic**: [Plan](../../workflows/plan.md) | [Roadmap](../../workflows/roadmap.md) | [Orchestrate](../../workflows/orchestrate.md) | [Deep-Dive](../../workflows/deep-dive.md)
-- **Tactical**: [Breakdown-Phase](../../workflows/breakdown-phase.md) | [Atomize](../../workflows/atomize.md) | [Optimize](../../workflows/optimize.md) | [Commit](../../workflows/commit.md) | [Homerify](../../workflows/homerify.md)
+- **Tactical**: [Breakdown-Phase](../../workflows/breakdown-phase.md) | [Atomize](../../workflows/atomize.md) | [Optimize](../../workflows/optimize.md) | [Commit](../../workflows/commit.md) | [Homerify](../../workflows/homerify.md) | [Open-Slide](../../workflows/open-slide.md) | [Create-Slide](../../workflows/create-slide.md) | [Apply-Comments](../../workflows/apply-comments.md) | [Create-Theme](../../workflows/create-theme.md)
 - **Diagnostic**: [Vibe-Check](../../workflows/vibe-check.md) | [Analyze-System](../../workflows/analyze-system.md) | [Validate](../../workflows/validate.md) | [Debug-Error](../../workflows/debug-error.md)
 - **Exploratory**: [Search](../../workflows/search.md) | [Learn](../../workflows/learn.md) | [Onboard](../../workflows/onboard.md) | [Pattern-Match](../../workflows/pattern-match.md)
 

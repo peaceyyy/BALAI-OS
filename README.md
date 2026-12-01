@@ -83,6 +83,10 @@ This copies the entire `.agent/` directory — Personas, Skills, Guidelines, Wor
 | `/impeccable-typeset` | Refines typography choices, scale, hierarchy, and readability |
 | `/impeccable-layout` | Refines spacing, visual rhythm, density, and responsive structure |
 | `/impeccable-critique` | Reviews finished UI with heuristics, personas, and AI-slop detection |
+| `/open-slide`  | Initializes an open-slide workspace or routes to the slide authoring suite |
+| `/create-slide` | Drafts a new 1920×1080 React presentation deck in an open-slide workspace |
+| `/apply-comments` | Applies pending `@slide-comment` inspector annotations across slide files |
+| `/create-theme` | Creates or extracts a reusable open-slide theme bundle (`themes/<id>.md` + `.demo.tsx`) |
 | `/caveman`     | Switches to terse, low-token communication mode                  |
 | `/homerify`    | Adapts academic or formal writing into Home's grounded voice     |
 | `/learn`       | Activates Arc for concept-first, analogy-driven teaching         |
