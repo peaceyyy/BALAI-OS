@@ -27,6 +27,30 @@ CODEX_SKILL_SYNC_MARKER = "<!-- Managed by BALAI Codex skill sync. -->"
 
 CLAUDE_CODE_WORKFLOW_SYNC_MARKER = "<!-- Managed by BALAI Claude Code workflow sync. -->"
 
+ANTIGRAVITY_CLI_GLOBAL_SYNC_MARKER = "<!-- Managed by BALAI Antigravity CLI global skill sync. -->"
+ANTIGRAVITY_CLI_MANIFEST_FILENAME = ".balai-agy-cli-manifest.json"
+
+# Curated general-purpose / non-coding workflows exposed globally in ~/.gemini/config/skills/.
+# Coding/dev workflows stay project-local in .agent/ (bootstrapped via boot_agent.py).
+# Map: source workflow stem -> global CLI skill name (avoids built-in CLI slash collisions).
+ANTIGRAVITY_CLI_GLOBAL_WORKFLOWS = {
+    "apply-comments": "apply-comments",
+    "caveman": "caveman",
+    "clarify": "clarify",
+    "create-slide": "create-slide",
+    "create-theme": "create-theme",
+    "deep-dive": "deep-dive",
+    "enhance-prompt": "enhance-prompt",
+    "homerify": "homerify",
+    "interview": "interview",
+    "learn": "teach",
+    "open-slide": "open-slide",
+    "save-prompt": "save-prompt",
+    "search": "search",
+    "ste": "ste",
+    "study-architecture": "study-architecture",
+}
+
 # The portable source retained its historical doubled command name, while the
 # existing Codex wrapper intentionally exposes the simpler `/impeccable` name.
 CODEX_WORKFLOW_TARGET_NAMES = {
@@ -543,6 +567,143 @@ def sync_claude_code_workflows(project_root, workflow_dir, dry_run=False, adopt=
     return total_ok
 
 
+def render_antigravity_cli_global_skill(
+    workflow_name,
+    target_name,
+    description,
+    source_content,
+    canonical_repo_root,
+):
+    """Wrap one curated portable BALAI workflow as a thin global Antigravity CLI skill pointer."""
+    canonical_posix = os.path.abspath(canonical_repo_root).replace("\\", "/")
+    frontmatter = "\n".join((
+        "---",
+        f"name: {target_name}",
+        f"description: {json.dumps(description)}",
+        "---",
+    ))
+    return "\n\n".join((
+        frontmatter,
+        ANTIGRAVITY_CLI_GLOBAL_SYNC_MARKER,
+        source_marker(f".agent/workflows/{workflow_name}.md", source_content),
+        f"# BALAI Workflow: /{target_name}",
+        (
+            "This is a thin global discovery pointer for Antigravity CLI (`agy`). "
+            "The canonical workflow and any supporting `.agent/` files live in BALAI's `.agent/` tree."
+        ),
+        "\n".join((
+            f"1. If the active workspace (or an ancestor directory) contains `.agent/workflows/{workflow_name}.md`, "
+            "read that file and resolve any `.agent/...` references relative to that workspace root.",
+            f"2. Otherwise, read `{canonical_posix}/.agent/workflows/{workflow_name}.md` and resolve any "
+            f"`.agent/...` references (such as `.agent/skills/...`, `.agent/personas/...`, or `.agent/protocols/...`) "
+            f"relative to `{canonical_posix}/`.",
+            "3. Follow the loaded workflow instructions faithfully.",
+        )),
+        "",
+    ))
+
+
+def sync_antigravity_cli_global_workflows(project_root, workflow_dir, dry_run=False):
+    """Sync curated general-purpose BALAI workflows as thin pointers in ~/.gemini/config/skills/."""
+    target_root = os.path.expanduser("~/.gemini/config/skills")
+    manifest_path = os.path.join(target_root, ANTIGRAVITY_CLI_MANIFEST_FILENAME)
+
+    print(f"\n📍 Target: Antigravity CLI global workflow pointers ({target_root})")
+    if not ensure_directory(target_root, dry_run):
+        return False
+
+    previous_skills = set()
+    if os.path.isfile(manifest_path):
+        try:
+            with open(manifest_path, "r", encoding="utf-8") as mf:
+                previous_skills = set(json.load(mf).get("skills", []))
+        except (OSError, json.JSONDecodeError):
+            previous_skills = set()
+
+    updated = unchanged = protected = pruned = 0
+    active_skills = set()
+    total_ok = True
+
+    for source_name, target_name in sorted(ANTIGRAVITY_CLI_GLOBAL_WORKFLOWS.items()):
+        source_path = os.path.join(workflow_dir, f"{source_name}.md")
+        if not os.path.isfile(source_path):
+            print(f"  ❌ Missing workflow source: {source_name}.md")
+            total_ok = False
+            continue
+
+        with open(source_path, "r", encoding="utf-8") as sf:
+            source_content = sf.read()
+
+        description = extract_source_description(source_content) or source_name
+        rendered = render_antigravity_cli_global_skill(
+            source_name,
+            target_name,
+            description,
+            source_content,
+            project_root,
+        )
+
+        active_skills.add(target_name)
+        skill_dir = os.path.join(target_root, target_name)
+        target_path = os.path.join(skill_dir, "SKILL.md")
+
+        existing_content = None
+        if os.path.isfile(target_path):
+            with open(target_path, "r", encoding="utf-8") as tf:
+                existing_content = tf.read()
+
+        if existing_content is not None and ANTIGRAVITY_CLI_GLOBAL_SYNC_MARKER not in existing_content:
+            print(f"  ⚠️  Preserved manually authored global skill: {target_name}")
+            protected += 1
+            continue
+
+        if existing_content == rendered:
+            unchanged += 1
+            continue
+
+        if dry_run:
+            updated += 1
+            continue
+
+        os.makedirs(skill_dir, exist_ok=True)
+        with open(target_path, "w", encoding="utf-8", newline="\n") as tf:
+            tf.write(rendered)
+        updated += 1
+
+    for stale_name in sorted(previous_skills - active_skills):
+        stale_dir = os.path.join(target_root, stale_name)
+        stale_file = os.path.join(stale_dir, "SKILL.md")
+        if os.path.isfile(stale_file):
+            try:
+                with open(stale_file, "r", encoding="utf-8") as sf:
+                    if ANTIGRAVITY_CLI_GLOBAL_SYNC_MARKER in sf.read():
+                        if not dry_run:
+                            shutil.rmtree(stale_dir)
+                        pruned += 1
+            except OSError:
+                pass
+
+    if not dry_run:
+        with open(manifest_path, "w", encoding="utf-8", newline="\n") as mf:
+            json.dump(
+                {
+                    "version": 1,
+                    "source": os.path.abspath(project_root).replace("\\", "/"),
+                    "skills": sorted(active_skills),
+                },
+                mf,
+                indent=2,
+            )
+            mf.write("\n")
+
+    action = "Would sync" if dry_run else "Synced"
+    print(
+        f"  ✨ {action} {updated} global CLI workflow pointers "
+        f"({unchanged} unchanged, {pruned} pruned, {protected} manual preserved)."
+    )
+    return total_ok
+
+
 def sync_workflows(
     project_root,
     target_selection=None,
@@ -659,6 +820,13 @@ def sync_workflows(
             dry_run=dry_run,
             adopt=adopt_claude_code,
             target_scope=claude_code_scope,
+        )
+
+    if target_selection == "antigravity-cli":
+        return sync_antigravity_cli_global_workflows(
+            project_root,
+            workflow_dir,
+            dry_run=dry_run,
         )
 
     print(f"\n🔄 PHASE 2: Syncing")
@@ -850,6 +1018,11 @@ if __name__ == "__main__":
     parser.add_argument("project_root", nargs="?", default=os.getcwd(), help="Root directory of the project")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--antigravity", action="store_true", help="Sync only to Antigravity global workflows")
+    group.add_argument(
+        "--antigravity-cli",
+        action="store_true",
+        help="Sync curated general-purpose workflows as thin pointers in ~/.gemini/config/skills/",
+    )
     group.add_argument("--copilot", action="store_true", help="Sync only to VS Code Copilot workflows")
     group.add_argument("--claude-code", action="store_true", help="Sync all workflows into Claude Code skills")
     parser.add_argument("--force", action="store_true", help="Force sync ignoring validation errors")
@@ -888,6 +1061,8 @@ if __name__ == "__main__":
     target_arg = None
     if args.antigravity:
         target_arg = "antigravity"
+    elif args.antigravity_cli:
+        target_arg = "antigravity-cli"
     elif args.copilot:
         target_arg = "copilot"
     elif args.claude_code:
