@@ -25,13 +25,13 @@ def _load_sync_helpers():
         from sync_skills import sync_claude_code_skills, sync_claude_code_personas
         from sync_workflows import sync_claude_code_workflows
         from sync_global_rules import render_claude_code_global_rules
-        from build_codex_dispatchers import build_codex_workflow_dispatchers
+        from build_codex_dispatchers import build_codex_project_skill_pointers
         return {
             "skills": sync_claude_code_skills,
             "personas": sync_claude_code_personas,
             "workflows": sync_claude_code_workflows,
             "render_rules": render_claude_code_global_rules,
-            "codex_dispatchers": build_codex_workflow_dispatchers,
+            "codex_skills": build_codex_project_skill_pointers,
         }
     except Exception as error:
         print(f"  ⚠️  Could not import sync helpers; Claude Code setup skipped: {error}")
@@ -114,15 +114,15 @@ def generate_claude_skills(project_root, helpers):
         print(f"❌ Error generating .claude/skills: {error}")
 
 
-def generate_codex_dispatchers(project_root, helpers):
-    """Build global Codex command entries that resolve this project's .agent/."""
+def generate_codex_skills(project_root, helpers):
+    """Generate native Codex skill entries in the target project."""
     if not helpers:
-        print("  ⚠️  Sync helpers unavailable; Codex dispatcher index not generated.")
+        print("  ⚠️  Sync helpers unavailable; Codex project skills not generated.")
         return
     try:
-        helpers["codex_dispatchers"](project_root)
+        helpers["codex_skills"](project_root)
     except Exception as error:
-        print(f"❌ Error generating Codex dispatcher index: {error}")
+        print(f"❌ Error generating Codex project skills: {error}")
 
 
 def ensure_gitignore(project_root):
@@ -167,6 +167,7 @@ def boot_project(project_root):
 
     Copies .agent/ (the single source), then generates the thin native bridges:
       - AGENTS.md   -> Codex reads .agent/ directly
+      - .agents/skills/ -> Codex project skill pointers built from .agent/
       - CLAUDE.md   -> Claude Code rulebook (Antigravity-stripped)
       - .claude/skills/ -> Claude Code slash commands + skills, built from .agent/
 
@@ -199,10 +200,10 @@ def boot_project(project_root):
 
     helpers = _load_sync_helpers()
 
-    # 2. Codex bridge (reads .agent/ live) plus thin global command index.
+    # 2. Codex bridge and native project skills.
     ensure_codex_bridge(project_root)
-    print("🛠️  Generating Codex workflow dispatchers from .agent/...")
-    generate_codex_dispatchers(project_root, helpers)
+    print("🛠️  Generating Codex project skills from .agent/...")
+    generate_codex_skills(project_root, helpers)
 
     # 3. Claude Code rulebook bridge.
     ensure_claude_bridge(project_root, helpers)

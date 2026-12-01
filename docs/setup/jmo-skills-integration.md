@@ -56,11 +56,9 @@ the authority; they were not replaced with a second writing system.
 
 ## Publish command discovery after review
 
-The existing builder creates only thin pointers in the user's configured Codex
-skill directory. It reads all canonical workflow files; it may update other
-managed pointers and prune its own stale managed entries. It preserves
-unmarked/manual entries, which may prevent a managed command from appearing.
-Review any such collision before changing an existing personal skill.
+The builder generates pointers for canonical workflows and skills under the
+target project's `.agents/skills/`. It preserves unmarked entries and prunes
+only stale pointers it owns.
 
 After reviewing these instruction changes, authorize publishing separately from
 verification, or run the following yourself from the BALAI repository:
@@ -70,20 +68,10 @@ python .\scripts\build_codex_dispatchers.py . --dry-run
 python .\scripts\build_codex_dispatchers.py .
 ```
 
-These commands have not been run for this integration. They use the established
-BALAI global dispatcher root, not a new skill-body export. New pointers should
-be available on the next turn; restart Codex if discovery has not refreshed.
-Shape is the UI interview route; existing clarification handles technical
-blockers. The next approved builder run publishes only the three retained
-new workflow pointers (`animate`, `ste`, `codex`) alongside existing workflows.
-It can remove obsolete pointers only if they are recorded in its manifest and
-carry its managed marker. Manually installed global copies are not deleted.
-
-[Official skill documentation](https://learn.chatgpt.com/docs/build-skills)
-also supports repository-local discovery under `.agents/skills`. This change
-preserves BALAI's existing global pointer builder instead of introducing a
-second discovery mechanism. Do not install the same skill bodies again with
-`npx skills add` or a Claude marketplace plugin on top of this integration.
+Use the Codex `@` picker in the target project. The generated workflow entries
+include `@workflow-animate`, `@workflow-ste`, and `@workflow-codex`.
+Use `@workflow-impeccable-shape` for the UI interview and
+`@workflow-clarify` for technical clarification.
 
 ## Other agents and consuming projects
 

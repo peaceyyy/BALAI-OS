@@ -18,7 +18,7 @@ native bridge or pointer, but no bridge duplicates a BALAI body:
 
 | Provider | Native export |
 | --- | --- |
-| Codex | Root `AGENTS.md` plus global `workflow-prompts` thin dispatchers |
+| Codex | Root `AGENTS.md` plus project `.agents/skills/` pointers |
 | Claude Code | Project `.claude/skills/**/SKILL.md` generated full copies |
 | Copilot | workflow `<name>.prompt.md` with Copilot frontmatter |
 | Antigravity | native global workflow Markdown |
@@ -35,9 +35,8 @@ managed.
 ## Rationale
 
 This keeps intent portable without pretending that one provider's directory
-convention is another provider's contract. Codex gets persistent visible
-commands through global dispatchers, but their only instruction source is the
-active project's `.agent/` tree.
+convention is another provider's contract. Codex's `@` picker discovers the
+project's pointers and follows them to the active project's `.agent/` tree.
 
 ## Trade-offs
 
@@ -46,11 +45,6 @@ active project's `.agent/` tree.
   closed instead of falling back to another project or a global workflow body.
 - Existing global exports require a separate backup-preserving cleanup.
 
-## Revisit Trigger
-
-Revisit when official provider guidance establishes a project-local Codex
-skill/command discovery surface that can replace the global dispatcher index.
-
 ## 2026-10-26 Amendment
 
 The global index remains useful for cross-project command discovery. Its
@@ -58,3 +52,9 @@ dispatchers now direct Codex to read the nearest project's exact `.agent/`
 workflow with file tools. Runtime Python resolution was removed because it
 prevented even instruction-only workflows from loading when Python was broken.
 Project-local Codex skills are supported and remain an optional pointer layout.
+
+## 2026-11-22 Amendment
+
+Project-local skill pointers replace global BALAI workflow dispatchers as
+the Codex discovery surface. Bootstrap and the standalone builder generate
+pointers from the target project's `.agent/` under its `.agents/skills/`.

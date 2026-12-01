@@ -1,16 +1,14 @@
 # BALAI OS — Codex Project Bridge
 
-This project uses `.agent/` as its only full BALAI OS source. User-global
-`~/.codex/skills/workflow-prompts/` may contain thin BALAI workflow dispatchers for visible
-Codex commands, but never a second BALAI workflow, skill, persona, or protocol
-body.
+This project uses `.agent/` as its only full BALAI OS source. Codex discovers
+project workflows and skills through generated pointers under `.agents/skills/`.
+Use the `@` picker in Codex to select them.
 
 - For BALAI policy, read `.agent/global_instructions.md` when the task needs it.
 - For a BALAI skill, read the exact relevant `.agent/skills/**/SKILL.md` source.
 - If the user invokes `/name` or asks for a BALAI workflow, load and follow
-  `.agent/workflows/<name>.md`. A global dispatcher is only a visible Codex
-  command pointer: read that exact project file directly without running a
-  resolver script. Never fall back to a global workflow body.
+  `.agent/workflows/<name>.md`. Read the exact file from this project directly.
+  The `workflow-impeccable` picker entry points to `impeccable-impeccable.md`.
 - For software, product, design, architecture, planning, or implementation
   requests, treat `clarify`, `clarification`, `/clarify`, and `/interview` as a
   request to load `.agent/workflows/clarify.md`. Also load it before proceeding

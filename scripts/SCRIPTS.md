@@ -86,28 +86,25 @@ python scripts/sync_workflows.py --claude-code
 python scripts/sync_workflows.py --force
 ```
 
-**Codex:** Bootstrapping creates a root `AGENTS.md` bridge and builds thin
-global workflow dispatchers under `~/.codex/skills/workflow-prompts/`. The
-dispatchers make persistent Codex commands visible, then direct Codex to read
-the active project's `.agent/workflows/<name>.md`. They never contain workflow
-bodies or run a Python resolver when invoked.
+**Codex:** Bootstrapping creates a root `AGENTS.md` bridge and generates
+project skill pointers under `.agents/skills/` for portable workflows and
+`.agent/skills/**/SKILL.md` sources. Choose one in Codex with the `@` picker.
+Each entry directs Codex to the canonical file under the project's `.agent/`.
 
 ```bash
 python boot_agent.py "C:\Path\To\YourProject"
 ```
 
-The former `--codex` full-copy flags were removed. To rebuild only the thin
-dispatcher index outside a normal boot, run:
+If the target project already has `.agent/`, build or refresh its Codex
+skills from the BALAI repository with this command.
 
 ```bash
 python scripts/build_codex_dispatchers.py "C:\Path\To\YourProject"
 ```
 
-It can prune only stale dispatcher files it previously marked under
-`workflow-prompts/`; it preserves unmarked legacy copies in place and does not
-alter personal skills. Building the index is a setup action. After changing
-the generator, existing installed dispatchers must be rebuilt before their
-instructions change; restarting Codex alone only reloads the old files.
+The builder updates entries in the target project and prunes only its own
+stale pointers. Use `--dry-run` to preview those changes. Open a fresh Codex
+chat in the target project if the picker still shows an earlier list.
 
 **What it writes:**
 
@@ -176,10 +173,8 @@ skills/
 ```
 
 **Codex:** Project `AGENTS.md` routes direct reads of `.agent/skills/`,
-`.agent/personas/`, and `.agent/workflows/`. Only workflow dispatchers are
-generated globally, under `~/.codex/skills/workflow-prompts/`; no BALAI skill,
-persona, or workflow body is exported there. Existing legacy global copies are
-retained pending the backup-preserving cleanup review.
+`.agent/personas/`, and `.agent/workflows/`. The Codex builder exposes
+workflows and skills through each project's `.agents/skills/` pointers.
 
 **Claude Code:** `--claude-code` mirrors every `.agent/skills/**/SKILL.md`
 1:1 (preserving category directories, `skill_index_*.md` excluded — Claude

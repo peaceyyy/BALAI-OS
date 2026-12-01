@@ -71,10 +71,9 @@ Adapter rules:
 
 ## Workflow Mapping
 
-Codex reads the portable source directly through the project-root `AGENTS.md`
-bridge. `boot_agent.py` also builds a small global dispatcher index so Codex
-can surface persistent workflow commands without receiving copied workflow
-bodies.
+Codex reads the portable source through the project-root `AGENTS.md` bridge.
+`boot_agent.py` generates project skill entries from that source so workflows
+and skills appear in Codex's `@` picker.
 
 Adapter rules:
 
@@ -96,30 +95,18 @@ Adapter rules:
 BALAI policy, skills, and named workflow requests to their exact canonical
 files. It carries no duplicate body.
 
-Use a named workflow in text (for example, “use BALAI `/plan`”) when it is
-needed. The generated `workflow-<name>` dispatcher directs Codex to read the
-active project's exact `.agent/workflows/<name>.md` with file tools; it fails
-closed if the project has not been bootstrapped. Invoking it needs no Python
-resolver.
+Choose a skill such as `@workflow-clarify` or `@workflow-impeccable-layout` in
+Codex. Each entry tells Codex which file to read directly from the active
+project's `.agent/`. Asking for a workflow by name also uses the project bridge.
 
-Codex supports project-local skills, but this contract keeps the global index
-for commands available across BALAI projects. A future project-local index
-would also contain only pointers, with no copied BALAI content.
+## Generating Project Skills
 
-## Global Dispatcher Index And Legacy Exports
-
-`boot_agent.py` calls `scripts/build_codex_dispatchers.py` after copying the
-project source. It writes only managed dispatcher files under
-`~/.codex/skills/workflow-prompts/`; every dispatcher directs a file-only read
-of the active project's canonical `.agent/` workflow. Python is used only to
-build the index during setup, not when invoking a workflow. The builder
-preserves unmarked legacy files in place so no duplicate command is created
-before their separate cleanup; the dispatcher root may safely prune only its
-own marked stale files.
-
-The old `--codex` full-copy routes were removed from `sync_workflows.py` and
-`sync_skills.py`. Existing global copies and backups remain untouched until a
-separate reviewed cleanup; personal skills remain outside `workflow-prompts/`.
+`boot_agent.py` calls the builder after copying the project source. If the
+project already has `.agent/`, run `scripts/build_codex_dispatchers.py` with
+the project root as its argument. The builder writes under that project's
+`.agents/skills/`, preserves unmarked entries, and prunes stale entries it
+owns. Python is needed during setup. Codex reads the resulting pointers
+directly.
 
 ## Known Friction
 
@@ -128,5 +115,5 @@ separate reviewed cleanup; personal skills remain outside `workflow-prompts/`.
   `github_search_code`, Context7, or GitHub MCP.
 - Multi-agent orchestration may need Codex sub-agent/tool availability before it
   can behave like the Antigravity-native version.
-- Existing global Codex BALAI copies may still be discoverable until their
-  preserved-backup cleanup is explicitly reviewed and approved.
+- Legacy user-level Codex prompts and workflow skills can still appear in
+  pickers until those files are moved out of the discovery directories.
